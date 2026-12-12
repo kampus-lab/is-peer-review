@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IS Group Projects: Peer Review (Sections G and H)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+:root{--paper:#FBFAF6;--surface:#FFFFFF;--ink:#1B1530;--muted:#5E5873;--faint:#8F89A3;--edge:#1B1530;--soft:#EFEDF5;--yellow:#FFC93C;--pink:#FF6FA8;--blue:#3D6BFF;--green:#22B07D;--orange:#FF7B3A;--violet:#8E6CF0;--on-color:#1B1530;--danger:#D62F45;--scrim:rgba(27,21,48,.5);--f-display:"Outfit","DM Sans",system-ui,sans-serif;--f-body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"Space Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#15122B;--surface:#211D3D;--ink:#F5F2FF;--muted:#B7B1CC;--faint:#8680A0;--edge:#0A0818;--soft:#2B2650;--scrim:rgba(5,4,14,.7);color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#15122B;--surface:#211D3D;--ink:#F5F2FF;--muted:#B7B1CC;--faint:#8680A0;--edge:#0A0818;--soft:#2B2650;--scrim:rgba(5,4,14,.7);color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+button,input,textarea,select{font:inherit;color:inherit}a{color:inherit}img{max-width:100%}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.poster{position:relative;overflow:hidden;border-bottom:3px solid var(--edge);background:var(--paper)}
+.poster .wrap{position:relative;padding-block:34px 26px;display:grid;gap:26px}
+.shapes{position:absolute;right:-40px;top:-30px;width:min(640px,62vw);height:330px;pointer-events:none}
+.shapes>*{transform-box:fill-box;transform-origin:center;animation:shapeIn .7s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes shapeIn{from{transform:scale(0) rotate(-40deg)}}
+.head-row{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:22px 40px;flex-wrap:wrap}
+.title-block{min-width:0;display:grid;gap:10px}
+.eyebrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;border:2px solid var(--edge);background:var(--surface);color:var(--ink);white-space:nowrap}
+.tag.y{background:var(--yellow);color:var(--on-color)}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(46px,8vw,104px);line-height:.9;letter-spacing:-.04em;margin:0;text-wrap:balance;max-width:11ch}
+h1 .u{background:linear-gradient(transparent 62%,var(--pink) 62%,var(--pink) 90%,transparent 90%);padding:0 .04em}
+.ticket{position:relative;display:grid;gap:2px;padding:12px 22px 14px;background:var(--yellow);color:var(--on-color);border:3px solid var(--edge);border-radius:14px;box-shadow:5px 5px 0 var(--edge);min-width:220px;-webkit-mask:radial-gradient(circle 9px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat}
+.ticket-label{font-size:13px;font-weight:500}.ticket-label b{font-weight:700}
+.ticket-time{font-family:var(--f-mono);font-weight:700;font-variant-numeric:tabular-nums;font-size:clamp(28px,3.6vw,40px);line-height:1.05;letter-spacing:-.03em}
+.ticket-time .unit{font-size:.5em;margin:0 .35em 0 .05em;opacity:.7}
+.phases{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
+.phase-btn{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;padding:9px 14px 9px 10px;border:2px solid var(--edge);border-radius:99px;background:var(--surface);min-width:0;cursor:default;transition:transform .15s,box-shadow .15s,background .3s}
+.phase-btn svg{width:22px;height:22px;flex:none}
+.phase-name{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phase-n{font-family:var(--f-mono);font-size:11px;opacity:.6;margin-left:auto}
+.phase.done .phase-btn{background:var(--soft);color:var(--muted);border-color:var(--faint)}
+.phase.now .phase-btn{background:var(--pc);color:var(--on-color);box-shadow:3px 3px 0 var(--edge)}
+.phase.now .phase-btn svg{animation:wob 2.4s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(14deg) scale(1.08)}}
+.admin .phase-btn{cursor:pointer}
+.admin .phase:not(.now) .phase-btn:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--edge)}
+</style>
+<style>
+.login{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:28px max(16px,env(safe-area-inset-left,0px));position:relative;overflow:hidden;background:var(--paper)}
+.login .shapes{opacity:.95}
+.lcard{position:relative;width:min(460px,100%);background:var(--surface);border:3px solid var(--edge);border-radius:22px;box-shadow:7px 7px 0 var(--edge);padding:26px 24px 22px;display:grid;gap:16px}
+.lcard h1{font-size:clamp(40px,9vw,58px);max-width:none}
+.lcard .lead{margin:0;color:var(--muted);font-size:16px}
+.lsec{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lsec label{cursor:pointer;display:block}
+.lsec input{position:absolute;opacity:0;pointer-events:none}
+.lsec span{display:grid;place-items:center;gap:0;padding:12px 8px;border:2.5px solid var(--edge);border-radius:16px;background:var(--paper);font-weight:700;font-size:14px;transition:transform .12s,box-shadow .12s}
+.lsec span b{font-family:var(--f-display);font-size:40px;line-height:1}
+.lsec input:checked+span{background:var(--yellow);color:var(--on-color);box-shadow:4px 4px 0 var(--edge);transform:translate(-2px,-2px)}
+.lsec input[value=H]:checked+span{background:var(--pink)}
+.lsec input:focus-visible+span{outline:3px solid var(--blue)}
+.roll{display:flex;align-items:stretch;border:2.5px solid var(--edge);border-radius:14px;overflow:hidden;background:var(--paper)}
+.roll span{display:grid;place-items:center;padding:0 12px;font-family:var(--f-mono);font-weight:700;background:var(--soft);border-right:2px solid var(--edge);white-space:nowrap}
+.roll input{border:0;background:transparent;flex:1;min-width:0;padding:12px;font-family:var(--f-mono);font-size:20px;font-weight:700;letter-spacing:.05em}
+.roll input:focus{outline:none}.roll:focus-within{outline:3px solid var(--blue);outline-offset:1px}
+.lcard .btn.big{width:100%}
+.lnote{font-size:13px;color:var(--muted);margin:0}
+.rolestep{display:grid;gap:16px}
+.roles{display:grid;gap:12px}
+.role{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:2px;padding:16px 18px;border:2.5px solid var(--edge);border-radius:16px;background:var(--yellow);color:var(--on-color);box-shadow:4px 4px 0 var(--edge);transition:transform .12s,box-shadow .12s}
+.role.t{background:var(--surface);color:var(--ink)}
+.role b{font-family:var(--f-display);font-size:26px;line-height:1.1}
+.role span{font-size:14px;opacity:.8}
+.role:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--edge)}
+.role:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+</style>
+<style>
+.pvbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:center;gap:10px 14px;flex-wrap:wrap;padding:8px 16px;background:var(--ink);color:var(--paper);font-size:14px;font-weight:700;text-align:center}
+.pvbar .btn{min-height:32px;padding:3px 14px;font-size:13px}
+.pvbar small{font-weight:400;opacity:.8}
+</style>
+<div class="pvbar" id="pvBar" hidden><span><span id="pvWho">Student preview</span> <small>· nothing is saved</small></span><button type="button" class="btn y" id="pvExit">Exit preview</button></div>
+<section class="login" id="login" hidden aria-labelledby="loginT">
+  <svg class="shapes" id="lshapes" viewBox="0 0 640 330" aria-hidden="true"></svg>
+  <form class="lcard" id="loginForm" novalidate>
+    <div class="eyebrow"><span class="tag y">PGP-30 · Term 2</span><span class="tag">Information Systems</span></div>
+    <h1 id="loginT">Peer <span class="u">review</span></h1>
+    <div id="stepRole" class="rolestep">
+      <p class="lead">Who's logging in?</p>
+      <div class="roles">
+        <button type="button" class="role" id="roleStudent"><b>Student</b><span>Review the other groups in your section</span></button>
+        <button type="button" class="role t" id="roleTeacher"><b>Teacher</b><span>Run the review and see every score</span></button>
+      </div>
+      <div class="err" id="rErr" role="alert"></div>
+    </div>
+    <div id="stepTeacher" class="rolestep" hidden>
+      <p class="lead">Enter the teacher password.</p>
+      <div class="field"><label for="tPw">Password</label><input class="inp" id="tPw" type="password" autocomplete="current-password"></div>
+      <div class="err" id="tErr" role="alert"></div>
+      <button type="submit" class="btn ink big" id="tBtn">Open teacher view</button>
+      <button type="button" class="btn ghost small" id="tBack" style="justify-self:start">← Back</button>
+    </div>
+    <div id="stepPw" class="rolestep" hidden>
+      <p class="lead" id="pwLead">Enter your password.</p>
+      <div class="field"><label for="pw1" id="pw1L">Password</label><input class="inp" id="pw1" type="password" autocomplete="current-password" maxlength="64"></div>
+      <div class="field" id="pw2Wrap" hidden><label for="pw2">Type it again</label><input class="inp" id="pw2" type="password" autocomplete="new-password" maxlength="64"></div>
+      <p class="lnote" id="pwNote"></p>
+      <div class="err" id="pwErr" role="alert"></div>
+      <button type="submit" class="btn ink big" id="pwBtn">Log in</button>
+      <button type="button" class="btn ghost small" id="pwBack" style="justify-self:start">← Back</button>
+    </div>
+    <div id="stepStudent" class="rolestep" hidden>
+    <p class="lead">Log in with your section and roll number.</p>
+    <div class="field"><span class="lbl">Your section</span>
+      <div class="lsec" role="radiogroup" aria-label="Section">
+        <label><input type="radio" name="lsec" value="G"><span><b>G</b>Section G</span></label>
+        <label><input type="radio" name="lsec" value="H"><span><b>H</b>Section H</span></label>
+      </div>
+    </div>
+    <div class="field"><label for="lRoll">Roll number</label>
+      <div class="roll"><span>PGP/30/</span><input id="lRoll" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="402"></div>
+    </div>
+    <div class="field"><label for="lPw">Password</label><input class="inp" id="lPw" type="password" autocomplete="current-password" maxlength="64"></div>
+    <p class="lnote">First time? Use the password your teacher gave you. You'll choose your own after logging in.</p>
+    <div class="err" id="lErr" role="alert"></div>
+    <button type="submit" class="btn ink big" id="lBtn">Log in</button>
+    <button type="button" class="btn ghost small" id="lBack" style="justify-self:start">← Back</button>
+    </div>
+  </form>
+</section>
+
+<div id="app">
+<header class="poster">
+  <svg class="shapes" id="shapes" viewBox="0 0 640 330" aria-hidden="true"></svg>
+  <div class="wrap">
+    <div class="head-row">
+      <div class="title-block">
+        <div class="eyebrow"><span class="tag y">PGP-30 · Term 2</span><span class="tag" id="secTag">Sections G &amp; H</span><span class="tag" id="dates">Information Systems</span></div>
+        <h1 id="evName">IS Group <span class="u">Projects</span></h1>
+      </div>
+      <div class="ticket" id="next" aria-live="off">
+        <div class="ticket-label" id="nextLabel">Up next</div>
+        <div class="ticket-time" id="nextTime">--:--:--</div>
+      </div>
+    </div>
+    <ol class="phases" id="phases" aria-label="Project phase"></ol>
+  </div>
+</header>
+
+<style>
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:2px solid var(--edge);background:var(--surface);color:var(--ink);border-radius:99px;padding:7px 16px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;transition:transform .12s,box-shadow .12s,background .15s;text-decoration:none;min-height:36px}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:2px 2px 0 var(--edge)}
+.btn:active{transform:translate(1px,1px);box-shadow:none}
+.btn.ink{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.y{background:var(--yellow);color:var(--on-color)}
+.btn.p{background:var(--pink);color:var(--on-color)}
+.btn.g{background:var(--green);color:var(--on-color)}
+.btn.big{padding:11px 22px;font-size:16px;box-shadow:3px 3px 0 var(--edge)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--muted)}
+.btn.ghost:hover{color:var(--ink);background:var(--soft);box-shadow:none;transform:none}
+.btn.small{padding:4px 12px;font-size:13px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+main.wrap{padding-block:30px 72px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:32px;align-items:start}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h2{font-family:var(--f-display);font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1;margin:0;display:flex;align-items:center;gap:10px}
+h2 .count{font-family:var(--f-mono);font-size:13px;font-weight:700;background:var(--ink);color:var(--paper);border-radius:99px;padding:2px 9px;letter-spacing:0}
+.you{display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;padding:14px 14px 14px 16px;border:3px solid var(--edge);border-radius:18px;background:var(--pc,var(--surface));color:var(--on-color);margin-bottom:22px;box-shadow:5px 5px 0 var(--edge)}
+.you-shape{width:40px;height:40px;flex:none}
+.you-text{flex:1 1 240px;min-width:0;display:grid;gap:1px}
+.you-text .k{font-size:12px;font-weight:700;opacity:.75}
+.you-text .v{font-weight:700;font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+.you-text .s{font-size:13px;opacity:.85}
+.you .btn{box-shadow:3px 3px 0 var(--edge)}
+.you .acts{display:flex;gap:8px;flex-wrap:wrap}
+.pips{display:inline-flex;gap:4px;vertical-align:-2px;margin-right:8px;flex-wrap:wrap}
+.pip{width:14px;height:14px;border-radius:4px;border:2px solid var(--edge);background:transparent}
+.pip.on{background:var(--surface);animation:pipIn .4s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pipIn{from{transform:scale(.2)}}
+.seg{display:inline-flex;border:2px solid var(--edge);border-radius:99px;padding:3px;background:var(--surface);gap:2px}
+.seg button{all:unset;padding:5px 12px;border-radius:99px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:700}
+.seg button:focus-visible{outline:3px solid var(--blue)}
+.teach{border:2.5px dashed var(--edge);border-radius:18px;padding:16px;margin-bottom:26px;display:grid;gap:12px;background:var(--surface)}
+.teach-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.teach h3{font-family:var(--f-display);font-weight:800;font-size:20px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--soft);border-radius:12px;padding:10px 12px;display:grid}
+.stat b{font-family:var(--f-display);font-size:26px;line-height:1.1}
+.stat span{font-size:13px;color:var(--muted)}
+.pending{font-size:13px;color:var(--muted)}
+.pending b{color:var(--ink)}
+.teach .acts{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+
+<main class="wrap">
+  <section aria-labelledby="projH">
+    <div id="winners"></div>
+    <div class="you" id="you"></div>
+    <div class="teach" id="teach" hidden></div>
+    <div class="sec-head">
+      <h2 id="projH">Groups <span class="count" id="projCount"></span></h2>
+      <div class="seg" id="filters" role="group" aria-label="Filter by section">
+        <button type="button" data-f="all" aria-pressed="true">Both</button>
+        <button type="button" data-f="G" aria-pressed="false">Section G</button>
+        <button type="button" data-f="H" aria-pressed="false">Section H</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(264px,1fr));gap:22px 18px}
+.card{background:var(--surface);border:2.5px solid var(--edge);border-radius:18px;display:flex;flex-direction:column;min-width:0;position:relative;box-shadow:4px 4px 0 var(--edge);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--edge)}
+.card.enter{animation:drop .5s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(14px) rotate(-2deg)}}
+.preview{position:relative;aspect-ratio:16/9;max-width:100%;border-bottom:2.5px solid var(--edge);border-radius:15px 15px 0 0;overflow:hidden;background:var(--cc);display:block}
+.preview svg,.preview img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+a.preview::after{content:"Open project ↗";position:absolute;right:10px;bottom:10px;font-weight:700;font-size:13px;padding:5px 12px;border-radius:99px;background:var(--surface);color:var(--ink);border:2px solid var(--edge);opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s}
+a.preview:hover::after,a.preview:focus-visible::after{opacity:1;transform:none}
+.num{position:absolute;left:12px;top:12px;font-family:var(--f-mono);font-weight:700;font-size:13px;background:var(--surface);color:var(--ink);border:2px solid var(--edge);border-radius:99px;padding:1px 10px}
+.badges{position:absolute;right:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:70%}
+.badge{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;border:2px solid var(--edge);white-space:nowrap;color:var(--on-color)}
+.badge.ready{background:var(--green)}.badge.open{background:var(--surface);color:var(--ink)}
+.badge.prize{background:var(--yellow)}.badge.mine{background:var(--ink);color:var(--paper);border-color:var(--ink)}.badge.done{background:var(--pink)}
+.card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:9px;flex:1}
+.opt{align-self:flex-start;font-size:12px;font-weight:700;color:var(--ink);background:var(--soft);border-radius:99px;padding:1px 10px}
+.card h3{font-family:var(--f-display);font-weight:800;font-size:22px;line-height:1.05;letter-spacing:-.02em;margin:0;overflow-wrap:anywhere}
+.pitch{margin:0;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.summary{margin:0;font-size:14px;overflow-wrap:anywhere;padding-left:10px;border-left:3px solid var(--cc)}
+.names{margin:0;font-size:12px;color:var(--faint);overflow-wrap:anywhere}
+.score{display:grid;gap:6px;padding:10px 12px;border-radius:12px;background:var(--soft)}
+.score-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.score-big{font-family:var(--f-display);font-weight:800;font-size:34px;line-height:1}
+.score-big small{font-size:15px;color:var(--muted);font-weight:600}
+.score-n{font-size:13px;color:var(--muted)}
+.crit{display:grid;grid-template-columns:minmax(0,1fr) 92px 30px;gap:8px;align-items:center;font-size:12px}
+.crit .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.bar{height:8px;border-radius:99px;background:var(--surface);border:1.5px solid var(--edge);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--cc)}
+.crit .v{font-family:var(--f-mono);font-weight:700;text-align:right}
+.card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;flex-wrap:wrap}
+.team{display:flex;align-items:center;gap:8px;min-width:0}
+.avatars{display:flex}
+.av{width:28px;height:28px;border-radius:50%;border:2px solid var(--edge);margin-left:-8px;display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--on-color);background:var(--faint);overflow:hidden;flex:none}
+.av:first-child{margin-left:0}
+.team-size{font-family:var(--f-mono);font-size:12px;color:var(--muted);white-space:nowrap}
+.actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.rev-n{font-size:13px;font-weight:700;color:var(--muted)}
+.empty-note{color:var(--muted);font-size:14px;margin:0}
+</style>
+
+  <aside class="schedule" aria-labelledby="schedH">
+    <div class="sec-head">
+      <h2 id="schedH">Schedule</h2>
+      <button class="btn ghost small" id="settingsBtn" hidden>Settings</button>
+    </div>
+    <div id="schedule"></div>
+    <div class="rubric" id="rubric"></div>
+  </aside>
+</main>
+</div>
+
+<style>
+.schedule{position:sticky;top:calc(env(safe-area-inset-top,0px) + 20px);background:var(--surface);border:2.5px solid var(--edge);border-radius:18px;padding:18px 16px 12px;box-shadow:4px 4px 0 var(--edge)}
+.schedule .sec-head{margin-bottom:10px}.schedule h2{font-size:22px}
+.day{margin:0 0 14px}
+.day-name{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;border:2px solid var(--edge);background:var(--dc);color:var(--on-color);margin-bottom:6px}
+.slot{display:grid;grid-template-columns:58px minmax(0,1fr);gap:8px;padding:6px 8px;margin:0 -8px;border-radius:10px}
+.slot .t{font-family:var(--f-mono);font-size:12px;color:var(--muted);padding-top:2px}
+.slot .what{min-width:0}.slot .what b{font-weight:700}
+.slot .where{display:block;font-size:12px;color:var(--faint)}
+.slot.past{opacity:.45}.slot.past .what b{text-decoration:line-through;text-decoration-thickness:1.5px}
+.slot.now{background:var(--yellow);color:var(--on-color)}.slot.now .t,.slot.now .where{color:var(--on-color)}
+.now-tag{display:inline-block;font-size:10px;font-weight:700;color:var(--on-color);background:var(--pink);border:1.5px solid var(--edge);border-radius:99px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.rubric{border-top:2px dashed var(--soft);padding-top:12px;margin-top:4px;display:grid;gap:6px}
+.rubric b{font-family:var(--f-display);font-size:17px}
+.rubric ol{margin:0;padding-left:20px;font-size:14px}
+.rubric p{margin:0;font-size:13px;color:var(--muted)}
+.winners{margin-bottom:30px}
+.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.award{position:relative;overflow:hidden;background:var(--ac);color:var(--on-color);border:2.5px solid var(--edge);border-radius:18px;padding:18px;display:grid;gap:4px;box-shadow:4px 4px 0 var(--edge);min-height:150px;align-content:end}
+.award .burst{position:absolute;right:-26px;top:-26px;width:120px;height:120px;opacity:.9}
+.award.reveal{animation:stamp .55s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes stamp{from{opacity:0;transform:scale(1.35) rotate(-6deg)}}
+.award .cat{font-size:12px;font-weight:700;position:relative}
+.award .proj{font-family:var(--f-display);font-weight:800;font-size:24px;line-height:1.05;letter-spacing:-.02em;overflow-wrap:anywhere;position:relative}
+.award .tbd{font-family:var(--f-body);font-weight:500;font-size:15px;opacity:.7}
+.award .by{font-size:13px;position:relative;opacity:.8}
+@media (max-width:900px){main.wrap{grid-template-columns:minmax(0,1fr)}.schedule{position:static}}
+</style>
+
+<style>
+dialog{border:3px solid var(--edge);border-radius:20px;padding:0;background:var(--surface);color:var(--ink);width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 48px);box-shadow:6px 6px 0 var(--edge);overflow:hidden}
+dialog::backdrop{background:var(--scrim)}
+dialog[open]{animation:dlg .25s cubic-bezier(.3,1.4,.5,1)}
+@keyframes dlg{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.dlg-body{padding:22px 22px 16px;display:grid;gap:14px}
+.dlg-body h3{font-family:var(--f-display);font-weight:800;font-size:26px;letter-spacing:-.02em;margin:0;overflow-wrap:anywhere}
+.dlg-body p{margin:0;color:var(--muted)}
+.dlg-foot{display:flex;justify-content:space-between;gap:8px;padding:14px 22px;border-top:2px solid var(--edge);background:var(--soft);flex-wrap:wrap}
+.dlg-foot .right{display:flex;gap:8px;margin-left:auto}
+.field{display:grid;gap:5px}
+.field label,.field .lbl{font-size:13px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.field small{font-weight:400;color:var(--faint)}
+.inp{width:100%;border:2px solid var(--edge);border-radius:12px;background:var(--paper);padding:9px 12px;min-width:0;font-size:16px}
+.inp:focus{outline:3px solid var(--blue);outline-offset:0}
+textarea.inp{resize:vertical;min-height:64px}
+.rows{display:grid;gap:6px}
+.srow{display:grid;grid-template-columns:196px minmax(0,1fr) 110px 30px;gap:6px;align-items:center}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) 30px;gap:6px;align-items:center}
+.x{all:unset;width:30px;height:30px;display:grid;place-items:center;border-radius:99px;color:var(--faint);cursor:pointer;font-size:18px}
+.x:hover{background:var(--soft);color:var(--danger)}
+.hint{font-size:13px;color:var(--muted)}
+.err{color:var(--danger);font-size:13px;font-weight:500;min-height:1em}
+.dlg-section{display:grid;gap:10px;padding-top:14px;border-top:2px dashed var(--soft)}
+.dlg-section>.lbl{font-size:13px;font-weight:700}
+.dlg-scroll{overflow:auto;max-height:calc(100vh - 170px)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:1px;accent-color:var(--ink)}
+.sec-pick{display:flex;gap:8px}
+.sec-pick label{flex:1;cursor:pointer}
+.sec-pick input{position:absolute;opacity:0;pointer-events:none}
+.sec-pick span{display:block;text-align:center;padding:10px;border:2px solid var(--edge);border-radius:12px;font-weight:700;background:var(--paper)}
+.sec-pick input:checked+span{background:var(--yellow);color:var(--on-color);box-shadow:3px 3px 0 var(--edge)}
+.sec-pick input:focus-visible+span{outline:3px solid var(--blue)}
+.rate{display:grid;gap:6px;padding:10px 12px;border:2px solid var(--soft);border-radius:14px;margin:0}
+.rate legend{font-weight:700;font-size:14px;padding:0}
+.rate-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.rate-row label{cursor:pointer}
+.rate-row input{position:absolute;opacity:0;pointer-events:none}
+.rate-row span{display:grid;place-items:center;height:44px;border:2px solid var(--edge);border-radius:12px;font-family:var(--f-mono);font-weight:700;font-size:16px;background:var(--paper);transition:transform .1s}
+.rate-row input:checked+span{background:var(--pink);color:var(--on-color);box-shadow:3px 3px 0 var(--edge);transform:translate(-1px,-1px)}
+.rate-row input:focus-visible+span{outline:3px solid var(--blue)}
+.rate-ends{display:flex;justify-content:space-between;font-size:12px;color:var(--faint)}
+.fb{display:grid;gap:10px}
+.fb-item{border:2px solid var(--soft);border-radius:14px;padding:10px 12px;display:grid;gap:4px;font-size:14px;overflow-wrap:anywhere}
+.fb-item .k{font-size:12px;font-weight:700;color:var(--muted)}
+.drop{position:relative;aspect-ratio:16/9;max-width:100%;border:2.5px dashed var(--faint);border-radius:14px;background:var(--paper);display:grid;place-items:center;text-align:center;cursor:pointer;overflow:hidden}
+.drop:hover,.drop.over{border-color:var(--edge);background:var(--soft)}
+.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.drop .msg{display:grid;gap:4px;justify-items:center;padding:12px;font-size:14px;color:var(--muted)}
+.drop .msg b{color:var(--ink);font-size:15px}.drop .msg svg{width:40px;height:40px;margin-bottom:4px}
+.drop .swap{position:absolute;right:10px;bottom:10px}
+.drop.has .msg{display:none}
+.drop.busy::after{content:"Uploading…";position:absolute;inset:0;display:grid;place-items:center;background:var(--scrim);color:#fff;font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,24px);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:99px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.3,1.5,.5,1);z-index:60;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.confetti svg{position:absolute;width:14px;height:14px}
+@media (max-width:560px){.shapes{width:360px;height:220px;right:-120px;top:-40px;opacity:.9}.ticket{min-width:0;width:100%}.srow{grid-template-columns:minmax(0,1fr) 30px}.srow .inp:nth-child(2){grid-column:1/-1}.srow .inp:nth-child(3){grid-column:1}.srow .x{grid-row:1;grid-column:2}.grid{grid-template-columns:minmax(0,1fr)}.phase-btn{padding:7px 10px 7px 8px}.phase-name{font-size:13px}.phase-n{display:none}}
+</style>
+
+<!-- Submit dialog -->
+<dialog id="subDlg" aria-labelledby="subT">
+  <form method="dialog" id="subForm" novalidate>
+    <div class="dlg-scroll"><div class="dlg-body">
+      <h3 id="subT">Your submission</h3>
+      <p>Give reviewers something to open: your slides, report, demo or video.</p>
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Add a cover image" hidden>
+        <div class="msg">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="8" width="32" height="24" rx="4" fill="var(--yellow)" stroke="var(--edge)" stroke-width="2.5"/><circle cx="14" cy="17" r="3.5" fill="var(--pink)" stroke="var(--edge)" stroke-width="2"/><path d="M6 30l10-9 7 6 5-4 8 7" fill="none" stroke="var(--edge)" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          <b>Add a cover image</b><span>Drop, paste or click (optional)</span>
+        </div>
+        <button type="button" class="btn small swap" id="dropSwap" hidden>Replace</button>
+      </div>
+      <input type="file" id="shotFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+      <div class="field"><label for="sTitle">Project name</label><input class="inp" id="sTitle" maxlength="70" autocomplete="off"></div>
+      <div class="field"><label for="sDemo">Link <small>slides, report, demo or video</small></label><input class="inp" id="sDemo" maxlength="400" inputmode="url" autocomplete="off" placeholder="https://"></div>
+      <div class="field"><label for="sSummary">Summary for reviewers</label><textarea class="inp" id="sSummary" maxlength="300" rows="3" placeholder="What you did and what to look at"></textarea></div>
+      <p class="hint">Make sure the link opens for classmates (for Drive files, set sharing to "Anyone at IIMK with the link").</p>
+      <div class="err" id="subErr" role="alert"></div>
+    </div></div>
+    <div class="dlg-foot"><div class="right">
+      <button type="button" class="btn ghost" id="subCancel">Cancel</button>
+      <button type="submit" class="btn g big" id="subSave">Save</button>
+    </div></div>
+  </form>
+</dialog>
+
+<!-- Review dialog -->
+<dialog id="revDlg" aria-labelledby="revT">
+  <form method="dialog" id="revForm" novalidate>
+    <div class="dlg-scroll"><div class="dlg-body">
+      <h3 id="revT">Review</h3>
+      <p id="revSub">Score each part from 1 (needs work) to 5 (excellent).</p>
+      <div id="revRows" class="rows"></div>
+      <div class="field"><label for="rPlus">One thing they did well</label><textarea class="inp" id="rPlus" maxlength="400" rows="2"></textarea></div>
+      <div class="field"><label for="rMinus">One thing to improve</label><textarea class="inp" id="rMinus" maxlength="400" rows="2"></textarea></div>
+      <p class="hint">The group sees your scores and comments without your name. Your teacher can see who wrote them.</p>
+      <div class="err" id="revErr" role="alert"></div>
+    </div></div>
+    <div class="dlg-foot"><div class="right">
+      <button type="button" class="btn ghost" id="revCancel">Cancel</button>
+      <button type="submit" class="btn p big" id="revSave">Save review</button>
+    </div></div>
+  </form>
+</dialog>
+
+<!-- Feedback dialog -->
+<dialog id="fbDlg" aria-labelledby="fbT">
+  <div class="dlg-scroll"><div class="dlg-body">
+    <h3 id="fbT">Feedback</h3>
+    <div class="fb" id="fbList"></div>
+  </div></div>
+  <div class="dlg-foot"><div class="right"><button type="button" class="btn ink" id="fbOk">Close</button></div></div>
+</dialog>
+
+<!-- Settings dialog -->
+<dialog id="setDlg" aria-labelledby="setDlgT">
+  <form method="dialog" id="setForm" novalidate>
+    <div class="dlg-scroll"><div class="dlg-body">
+      <h3 id="setDlgT">Settings</h3>
+      <p class="hint">Click a phase in the header to switch phases.</p>
+      <div class="field"><label for="sName">Board name</label><input class="inp" id="sName" maxlength="48" autocomplete="off"></div>
+      <label class="check"><input type="checkbox" id="sCross"><span>Let students review groups in the other section too</span></label>
+      <label class="check"><input type="checkbox" id="sShowAll"><span>In Results, let everyone read every group's feedback (otherwise only the group and you)</span></label>
+      <div class="dlg-section">
+        <span class="lbl">Rubric (1–5 each)</span>
+        <span class="hint">Set this before peer review starts.</span>
+        <div class="rows" id="cRows"></div>
+        <div><button type="button" class="btn small" id="cAddRow">Add criterion</button></div>
+      </div>
+      <div class="dlg-section">
+        <span class="lbl">Schedule</span>
+        <div class="rows" id="sRows"></div>
+        <div><button type="button" class="btn small" id="sAddRow">Add date</button></div>
+      </div>
+      <div class="err" id="sErr" role="alert"></div>
+    </div></div>
+    <div class="dlg-foot"><div class="right">
+      <button type="button" class="btn ghost" id="sCancel">Cancel</button>
+      <button type="submit" class="btn ink" id="sSave">Save</button>
+    </div></div>
+  </form>
+</dialog>
+
+<!-- Access dialog -->
+<dialog id="accDlg" aria-labelledby="accT">
+  <div class="dlg-body"><h3 id="accT">Sign in</h3><p id="accP" style="white-space:pre-line">Something went wrong.</p></div>
+  <div class="dlg-foot"><div class="right"><button type="button" class="btn ink" id="accOk">Got it</button></div></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+  "use strict";
+  /* ==========================================================
+     Paste your Google Apps Script web app URL here (see README).
+     ========================================================== */
+  const API_URL = "https://script.google.com/macros/s/AKfycbzREHQn3tWLImDd33Xc2AX14SDIC1zGtjfRO9OCzuPqS8W1naOcTBd8Y-8uUsX3HTFc/exec";
+
+  const $ = (id) => document.getElementById(id);
+  const DAY = 86400000;
+  const RM = matchMedia("(prefers-reduced-motion: reduce)");
+  const SECTIONS = ["G", "H"];
+
+  /* ---------- Groups (from Term 2 IS – Group Project Proposals, PGP-30) ---------- */
+  const GROUPS = [
+    { s: "G", g: 1, firm: "Swiggy Ltd", opt: "Main project", topic: "Last-mile logistics platform (dispatch, batching & routing)", m: [[402, "Atharva Jamdade"], [409, "Haana Kumar"], [424, "Richa Singh Visen"], [425, "Rishi Madhuraj"], [426, "Ritik Chopra"], [431, "Shreyansh Singh"]] },
+    { s: "G", g: 2, firm: "American Express", opt: "Main project", topic: "Real-time credit card fraud detection system", m: [[408, "Gautham Raghav S"], [410, "Harsh Kumar"], [415, "Madhav Aggarwal"], [423, "Rahul Dev Kumar"], [435, "Shubham Uikey"], [491, "Melvin Thomas"]] },
+    { s: "G", g: 3, firm: "AI assistant for fashion retail store staff", opt: "Option 3: Build an IS artifact", topic: "AI-native in-store assistant (sales, returns, stock, manager worklist)", m: [[401, "Ashita Kumar"], [411, "Hrithik Ameet Surana"], [418, "Mehul Shankar"], [433, "Shruthi Ramesh"], [439, "Srishti Anumod"], [440, "Tanisha Jaiswal"]] },
+    { s: "G", g: 4, firm: "Ahold Delhaize", opt: "Option 2: IT crisis post-mortem", topic: "Cyberattack and retail / supply-chain disruption", m: [[404, "Chandra Pranavi"], [419, "N Divya"], [421, "Nathala Keerthana Reddy"], [427, "Riya Sajeev"], [438, "Sradha Premjith"], [441, "Tasmiya Farheen"]] },
+    { s: "G", g: 5, firm: "Berger Paints India Ltd", opt: "Main project", topic: "Warehousing & storage system (Oracle Cloud WMS, o9 planning)", m: [[407, "Dishika Talreja"], [414, "Krrish Agarwal"], [420, "Namra Noman"], [422, "Ojasvi Thakre"], [432, "Shrushti Thakre"], [442, "Vanshika Pankaj Shorewala"]] },
+    { s: "G", g: 6, firm: "Meridian: AI equity research desk", opt: "Option 3: Build an IS artifact", topic: "Multi-agent AI platform for listed-company analysis", m: [[397, "Amula Balaji"], [398, "Anushka Chauhan"], [403, "Bina Kumari"], [416, "Maria Trinita J"], [434, "Shruti Sanjeev Pantawane"], [437, "Sotile Magh"]] },
+    { s: "G", g: 7, firm: "Tanishq (Titan Company Ltd)", opt: "Main project", topic: "ERP, inventory & supply chain system", m: [[399, "Ardra S"], [406, "Dharanya S"], [428, "Routhu Sravya"], [429, "Shashank Markam"], [430, "Shivam Engle"], [443, "Vigram NA"]] },
+    { s: "G", g: 8, firm: "DermaSense (AI dermatology system)", opt: "Option 3: Build an IS artifact", topic: "AI-enabled dermatology information & patient-management prototype", m: [[400, "Arpit Namdev"], [405, "Chanpreet Singh"], [412, "Janhwi Pravin Pathradkar"], [413, "Kapil Kumar"], [436, "Simran Nischal"]] },
+    { s: "H", g: 1, firm: "CrowdStrike", opt: "Option 2: IT crisis post-mortem", topic: "Falcon Channel File 291 outage, 19 Jul 2024 (lens: Indian airlines & BFSI)", m: [[462, "Khushi Kiran Meshram"], [463, "Kolekar Yash"], [466, "Mandeep Singh Passi"], [467, "Mansi Singh"], [474, "Ritik Kumar"], [479, "Sanjana Tembhurkar"]] },
+    { s: "H", g: 2, firm: "myG (myG India Pvt Ltd)", opt: "Main project", topic: "Omnichannel retail system: POS, inventory, ERP & online fulfilment", m: [[445, "Agasya Cheerla"], [456, "Hasnath CK"], [459, "Joy Aditya Barua"], [473, "Rijul Singh"], [490, "Somali Priya"], [492, "Leesha Suryavanshi"]] },
+    { s: "H", g: 3, firm: "SPAR South Africa", opt: "Option 2: IT crisis post-mortem", topic: "SAP rollout disruption at KwaZulu-Natal distribution centre", m: [[452, "Bommagani Avanikanta"], [468, "Munna Uma"], [470, "Pankhudi Singh"], [471, "Patil Bhagyashree Satish"], [480, "Sarayu Rose Pamu"], [486, "Titarmare Swaraj Subhash"]] },
+    { s: "H", g: 4, firm: "Apollo Hospitals Enterprise Ltd", opt: "Main project", topic: "Digital MedMantra HIS & integrated EMR", m: [[446, "Akshada Mahendra Redekar"], [449, "Arnit Jain"], [453, "Darshan Kabra"], [457, "Janani Srikanth"], [481, "Shiroli Nigam"], [488, "Vishal Agarwal"]] },
+    { s: "H", g: 5, firm: "Knight Capital Group", opt: "Option 2: IT crisis post-mortem", topic: "Aug 2012 faulty software deployment (~US$460M loss)", m: [[450, "Bhat Mansi Ajit"], [454, "Deepanshu Saatoria"], [483, "Swapna Bharati"], [484, "Swathi Ramesh"], [485, "Thevisrinidhi S"]] },
+    { s: "H", g: 6, firm: "UltraTech Cement", opt: "Option 1: Emerging tech in a legacy firm", topic: "AI-enabled kiln operations (alternative fuels)", m: [[455, "Devyani Sah"], [472, "Ramireddy Sai Neelima"], [475, "Rujula Balkrishna Kamat"], [476, "Sahithi Goparaju"], [478, "Samruddhi Santosh Chilatre"]] },
+    { s: "H", g: 7, firm: "", opt: "", topic: "", m: [[447, "Anish Mohan M"], [448, "Aparna Rajeev"], [458, "Jisni Sherin"], [460, "Jugal O Jayan"], [469, "Mythili A"]] },
+    { s: "H", g: 8, firm: "Plan B: weekend trip planner", opt: "Option 3: Build an IS artifact", topic: "Travel discovery, itinerary & group decision-making app", m: [[451, "Bhavya Nahar"], [461, "Keshee Patel"], [464, "Kumar Aman"], [477, "Saloni Mina"], [489, "Vivaan Batla"]] },
+    { s: "H", g: 9, firm: "CrowdStrike & Microsoft", opt: "Option 2: IT crisis post-mortem", topic: "Global IT outage, 19 Jul 2024", m: [[444, "Aakanksh Kakas"], [465, "Lakshyadeep Singh Tekam"], [482, "Shivam Kumar"], [487, "Vardhanapu Ajay Kumar"], [493, "Bhavya Arora"]] },
+  ].map((x) => ({ ...x, id: x.s + x.g }));
+  const STUDENTS = {};
+  GROUPS.forEach((gr) => gr.m.forEach(([roll, name]) => { STUDENTS[roll] = { roll, name, group: gr.id, section: gr.s }; }));
+  const GROUP_BY_ID = Object.fromEntries(GROUPS.map((g) => [g.id, g]));
+
+  function h(tag, attrs, ...kids) {
+    const el = document.createElement(tag);
+    if (attrs) for (const k in attrs) {
+      const v = attrs[k];
+      if (v == null || v === false) continue;
+      if (k === "class") el.className = v;
+      else if (k === "text") el.textContent = v;
+      else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? "" : v);
+    }
+    for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : String(kid));
+    return el;
+  }
+  // SVG from page-made markup only (numbers and token names, never stored text).
+  function svg(viewBox, inner, cls) {
+    const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    s.setAttribute("viewBox", viewBox); s.setAttribute("aria-hidden", "true");
+    if (cls) s.setAttribute("class", cls);
+    s.innerHTML = inner;
+    return s;
+  }
+  const pad = (n) => String(n).padStart(2, "0");
+  const fmtTime = (ms) => new Date(ms).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+  const fmtDay = (ms) => new Date(ms).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+  const dayKey = (ms) => { const d = new Date(ms); return d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate(); };
+  const safeUrl = (u) => (typeof u === "string" && /^https:\/\/[^\s"'<>]+$/i.test(u.trim())) ? u.trim() : "";
+  const str = (v, n) => (typeof v === "string" ? v : "").slice(0, n);
+  const toLocalInput = (ms) => { const d = new Date(ms); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes()); };
+  const assetId = (v) => (typeof v === "string" && /^[0-9a-f]{32}$/i.test(v)) ? v : "";
+  const fix1 = (n) => (Math.round(n * 10) / 10).toFixed(1);
+  const initials = (n) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+  let toastT;
+  function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 3200); }
+
+  /* ---------- Shapes ---------- */
+  const COLORS = ["var(--yellow)", "var(--pink)", "var(--blue)", "var(--green)", "var(--orange)", "var(--violet)"];
+  const E = 'stroke="var(--edge)" stroke-width="2.5" stroke-linejoin="round"';
+  const SHAPE = {
+    circle: (c) => `<circle cx="12" cy="12" r="9" fill="${c}" ${E}/>`,
+    square: (c) => `<rect x="4" y="4" width="16" height="16" rx="3" fill="${c}" ${E}/>`,
+    triangle: (c) => `<path d="M12 3.5 21 20H3z" fill="${c}" ${E}/>`,
+    star: (c) => `<path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="${c}" ${E}/>`,
+  };
+  const shapeSvg = (kind, color, cls) => svg("0 0 24 24", SHAPE[kind](color), cls);
+  function hash(s) { let x = 2166136261; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return x >>> 0; }
+  function rng(seed) { let a = seed || 1; return () => { a ^= a << 13; a ^= a >>> 17; a ^= a << 5; return ((a >>> 0) % 10000) / 10000; }; }
+
+  function coverSvg(id, colorIdx) {
+    const r = rng(hash(id) + 7);
+    const pick = (arr) => arr[Math.floor(r() * arr.length)];
+    const others = COLORS.filter((_, i) => i !== colorIdx);
+    let out = "";
+    const gx = 20 + r() * 140, gy = 20 + r() * 70;
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) out += `<circle cx="${gx + i * 14}" cy="${gy + j * 14}" r="2.4" fill="var(--edge)" opacity=".35"/>`;
+    const kinds = ["circle", "half", "tri", "sq", "ring", "squig", "pill"];
+    const n = 3 + Math.floor(r() * 2);
+    for (let k = 0; k < n; k++) {
+      const kind = pick(kinds), col = pick(others), x = 30 + r() * 260, y = 20 + r() * 140, s = 40 + r() * 70, rot = Math.round(r() * 360);
+      const tr = `transform="rotate(${rot} ${x} ${y})"`;
+      if (kind === "circle") out += `<circle cx="${x}" cy="${y}" r="${s / 2}" fill="${col}" ${E}/>`;
+      else if (kind === "half") out += `<path d="M${x - s / 2} ${y}a${s / 2} ${s / 2} 0 0 1 ${s} 0z" fill="${col}" ${E} ${tr}/>`;
+      else if (kind === "tri") out += `<path d="M${x} ${y - s / 2}L${x + s / 2} ${y + s / 2}H${x - s / 2}z" fill="${col}" ${E} ${tr}/>`;
+      else if (kind === "sq") out += `<rect x="${x - s / 2.6}" y="${y - s / 2.6}" width="${s / 1.3}" height="${s / 1.3}" rx="6" fill="${col}" ${E} ${tr}/>`;
+      else if (kind === "ring") out += `<circle cx="${x}" cy="${y}" r="${s / 2.4}" fill="none" stroke="var(--edge)" stroke-width="${s / 6}"/><circle cx="${x}" cy="${y}" r="${s / 2.4}" fill="none" stroke="${col}" stroke-width="${s / 6 - 5}"/>`;
+      else if (kind === "pill") out += `<rect x="${x - s / 2}" y="${y - s / 5}" width="${s}" height="${s / 2.5}" rx="${s / 5}" fill="${col}" ${E} ${tr}/>`;
+      else { let d = `M${x - s} ${y}`; for (let i = 0; i < 4; i++) d += ` q${s / 4} ${i % 2 ? s / 3 : -s / 3} ${s / 2} 0`; out += `<path d="${d}" fill="none" stroke="var(--edge)" stroke-width="9" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="4.5" stroke-linecap="round"/>`; }
+    }
+    return svg("0 0 320 180", out);
+  }
+
+  function drawPosterShapes() {
+    $("shapes").innerHTML = $("lshapes").innerHTML = [
+      `<circle cx="470" cy="120" r="92" fill="var(--blue)" ${E} stroke-width="3" style="animation-delay:.05s"/>`,
+      `<text x="470" y="152" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="800" font-size="92" fill="var(--paper)" stroke="var(--edge)" stroke-width="3" style="animation-delay:.1s">G</text>`,
+      `<path d="M300 300a80 80 0 0 1 160 0z" fill="var(--pink)" ${E} stroke-width="3" style="animation-delay:.15s"/>`,
+      `<rect x="555" y="165" width="78" height="78" rx="12" fill="var(--yellow)" ${E} stroke-width="3" transform="rotate(14 594 204)" style="animation-delay:.25s"/>`,
+      `<text x="594" y="226" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="800" font-size="56" fill="#1B1530" transform="rotate(14 594 204)" style="animation-delay:.3s">H</text>`,
+      `<path d="M372 40l44 76h-88z" fill="var(--green)" ${E} stroke-width="3" style="animation-delay:.32s"/>`,
+      `<g style="animation-delay:.4s"><path d="M500 300 q22 -26 44 0 t44 0 t44 0" fill="none" stroke="var(--edge)" stroke-width="12" stroke-linecap="round"/><path d="M500 300 q22 -26 44 0 t44 0 t44 0" fill="none" stroke="var(--orange)" stroke-width="6" stroke-linecap="round"/></g>`,
+      `<path d="M600 40l8 17 18 2-13 12 4 18-17-9-17 9 4-18-13-12 18-2z" fill="var(--violet)" ${E} stroke-width="3" style="animation-delay:.48s"/>`,
+      `<g style="animation-delay:.55s">${Array.from({ length: 24 }, (_, i) => `<circle cx="${250 + (i % 6) * 16}" cy="${150 + Math.floor(i / 6) * 16}" r="3" fill="var(--edge)" opacity=".5"/>`).join("")}</g>`,
+    ].join("");
+  }
+
+  function confetti(x, y, count) {
+    if (RM.matches) return;
+    const layer = h("div", { class: "confetti" });
+    document.body.append(layer);
+    const kinds = Object.keys(SHAPE);
+    for (let i = 0; i < count; i++) {
+      const s = shapeSvg(kinds[i % kinds.length], COLORS[i % COLORS.length]);
+      s.style.left = x - 7 + "px"; s.style.top = y - 7 + "px";
+      layer.append(s);
+      const ang = Math.random() * Math.PI * 2, dist = 60 + Math.random() * 120;
+      const dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist - 60;
+      s.animate([
+        { transform: "translate(0,0) rotate(0) scale(.4)", opacity: 1 },
+        { transform: `translate(${dx}px, ${dy}px) rotate(${Math.random() * 360}deg) scale(1)`, opacity: 1, offset: .55 },
+        { transform: `translate(${dx * 1.1}px, ${dy + 140}px) rotate(${Math.random() * 540}deg) scale(.8)`, opacity: 0 },
+      ], { duration: 1100 + Math.random() * 500, easing: "cubic-bezier(.2,.7,.4,1)", fill: "forwards" });
+    }
+    setTimeout(() => layer.remove(), 1800);
+  }
+
+  const PHASES = [
+    { id: "submit", name: "Submit", shape: "square", color: "var(--blue)" },
+    { id: "review", name: "Peer review", shape: "triangle", color: "var(--pink)" },
+    { id: "results", name: "Results", shape: "star", color: "var(--green)" },
+  ];
+  const DEFAULT_CRITERIA = ["Problem & business context", "Use of IS concepts", "Analysis & insight", "Presentation & clarity"];
+  const DEFAULT_CFG = { name: "IS Group Projects", phase: "review", cross: false, showAll: false, criteria: DEFAULT_CRITERIA, schedule: [] };
+
+  /* ---------- State ---------- */
+  const S = {
+    live: /^https:\/\//.test(API_URL), booted: false, assets: null, pw: "",
+    config: null, subs: {}, logins: {}, reviews: {}, revLoaded: false, pending: 0,
+    role: null, roll: null, token: "", loginStep: "role", pwRoll: null, changeToken: "", changing: false,
+    preview: false, previewRoll: null, previewReviews: {}, filter: "all", seenCards: new Set(), revealed: false, busy: false,
+  };
+  try { const f = localStorage.getItem("is-pr-filter"); if (["all", "G", "H"].includes(f)) S.filter = f; } catch (e) {}
+  // Who is logged in on this browser (no account linking).
+  try {
+    const w = JSON.parse(localStorage.getItem("is-pr-who") || "null");
+    if (w && w.role === "teacher") S.role = "teacher";
+    else if (w && w.role === "student" && STUDENTS[Number(w.roll)] && typeof w.token === "string" && w.token) { S.role = "student"; S.roll = Number(w.roll); S.token = w.token; }
+  } catch (e) {}
+  try { S.pw = sessionStorage.getItem("is-pr-pw") || ""; } catch (e) {}
+  if (S.role === "teacher" && !S.pw) { S.role = null; S.loginStep = "teacher"; }
+  function saveWho() { try { localStorage.setItem("is-pr-who", JSON.stringify(S.role ? { role: S.role, roll: S.roll, token: S.role === "student" ? S.token : "" } : null)); } catch (e) {} }
+
+  function cfg() {
+    const c = S.config;
+    if (!c) return DEFAULT_CFG;
+    const crit = (Array.isArray(c.criteria) ? c.criteria : []).map((x) => str(x, 40).trim()).filter(Boolean).slice(0, 6);
+    return {
+      name: str(c.name, 48) || DEFAULT_CFG.name,
+      phase: PHASES.some((p) => p.id === c.phase) ? c.phase : DEFAULT_CFG.phase,
+      cross: !!c.cross, showAll: !!c.showAll,
+      criteria: crit.length ? crit : DEFAULT_CRITERIA,
+      schedule: (Array.isArray(c.schedule) ? c.schedule : []).filter((s) => s && Number.isFinite(s.at)).map((s) => ({ at: s.at, title: str(s.title, 60), where: str(s.where, 40) })).sort((a, b) => a.at - b.at),
+    };
+  }
+
+  function groupList() {
+    return GROUPS.map((gr) => {
+      const sub = S.subs[gr.id] || {};
+      return {
+        id: gr.id, section: gr.s, n: gr.g, opt: gr.opt, members: gr.m,
+        title: str(sub.title, 70).trim() || gr.firm || "Group " + gr.id,
+        topic: gr.topic, demo: safeUrl(sub.demo), summary: str(sub.summary, 300), shot: assetId(sub.shot),
+      };
+    });
+  }
+  const label = (p) => p.section + pad(p.n);
+  const isReady = (p) => !!(p.demo || p.summary || p.shot);
+  const adm = () => S.role === "teacher" && !!S.pw && !S.preview;
+  const myRoll = () => S.preview ? S.previewRoll : (S.role === "student" ? S.roll : null);
+  const myStudent = () => { const r = myRoll(); return r ? STUDENTS[r] : null; };
+  const myGroupId = () => { const s = myStudent(); return s ? s.group : null; };
+  const mySection = () => { const s = myStudent(); return s ? s.section : ""; };
+  const itemsOf = (roll) => { const r = S.reviews[String(roll)]; return (r && r.items && typeof r.items === "object") ? r.items : {}; };
+  const myReviews = () => S.preview ? S.previewReviews : (myRoll() ? itemsOf(myRoll()) : {});
+
+  // Scores per group. Reviews from the group's own members are ignored.
+  function aggregate(list, c) {
+    const out = {}, nC = c.criteria.length;
+    list.forEach((p) => { out[p.id] = { count: 0, sums: new Array(nC).fill(0), ns: new Array(nC).fill(0), fb: [] }; });
+    Object.keys(S.reviews).forEach((key) => {
+      const r = S.reviews[key]; if (!r || !r.items || typeof r.items !== "object") return;
+      const st = STUDENTS[Number(key)];
+      const own = r.g || (st && st.group); if (!own) return;
+      Object.keys(r.items).forEach((gid) => {
+        const a = out[gid], it = r.items[gid]; if (!a || !it || gid === own) return;
+        const s = Array.isArray(it.s) ? it.s : [];
+        let any = false;
+        for (let i = 0; i < nC; i++) { const v = Number(s[i]); if (v >= 1 && v <= 5) { a.sums[i] += v; a.ns[i]++; any = true; } }
+        if (any) a.count++;
+        const plus = str(it.plus, 400).trim(), minus = str(it.minus, 400).trim();
+        if (plus || minus) a.fb.push({ plus, minus, at: Number(it.at) || 0 });
+      });
+    });
+    Object.values(out).forEach((a) => {
+      a.crit = a.sums.map((s, i) => a.ns[i] ? s / a.ns[i] : 0);
+      const valid = a.crit.filter((_, i) => a.ns[i]);
+      a.avg = valid.length ? valid.reduce((x, y) => x + y, 0) / valid.length : 0;
+      a.fb.sort((x, y) => y.at - x.at);
+    });
+    return out;
+  }
+
+  /* ---------- Access ---------- */
+  function gate() {
+    if (!S.live) { openAccess("Not connected yet", "This board isn't connected to its Google Sheet yet. Ask your teacher."); return false; }
+    return true;
+  }
+  const API_ERRORS = {
+    closed: "Peer review isn't open right now.",
+    wrong_password: "Wrong teacher password.",
+    set_password: "Set TEACHER_PASSWORD in the Apps Script first.",
+    not_allowed: "You can't change that.",
+    own_group: "You can't review your own group.",
+    other_section: "You can only review groups in your section.",
+    bad_input: "Something in the form isn't valid.",
+    unknown_student: "That roll number isn't on the list.",
+    wrong_student_password: "Wrong roll number or password. Forgot it? Ask your teacher to reset it.",
+    no_password: "Your password hasn't been set up yet. Ask your teacher.",
+    same_password: "Choose a password different from the one your teacher gave you.",
+    bad_password: "Use 4 to 64 characters.",
+    too_many: "Too many wrong tries. Wait 15 minutes, or ask your teacher to reset your password.",
+    session: "Please log in again.",
+  };
+  async function api(action, data) {
+    if (!S.live) throw { code: "offline" };
+    let res;
+    try {
+      const r = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action, ...data }) });
+      res = await r.json();
+    } catch (e) { throw { code: "network" }; }
+    if (!res || !res.ok) throw { code: (res && res.error) || "error" };
+    return res;
+  }
+  function openAccess(title, body) { $("accT").textContent = title; $("accP").textContent = body; openDlg($("accDlg")); }
+  function openDlg(d) { try { d.showModal(); } catch (e) { d.setAttribute("open", ""); } }
+  function closeDlg(d) { try { d.close(); } catch (e) { d.removeAttribute("open"); } }
+  $("accOk").addEventListener("click", () => closeDlg($("accDlg")));
+  function refused(err) {
+    if (err && err.code === "session" && S.role === "student") { setTimeout(() => { S.role = null; S.roll = null; S.token = ""; saveWho(); render(); }, 1500); }
+    if (err && API_ERRORS[err.code]) return API_ERRORS[err.code];
+    if (err && err.code === "network") return "Couldn't reach the server. Check your connection and try again.";
+    return "Couldn't save. Try again.";
+  }
+
+  /* ---------- Header ---------- */
+  function renderHeader(c) {
+    const words = c.name.split(" "), h1 = $("evName");
+    if (words.length > 1) h1.replaceChildren(words.slice(0, -1).join(" ") + " ", h("span", { class: "u" }, words[words.length - 1]));
+    else h1.replaceChildren(h("span", { class: "u" }, c.name));
+    const s = c.schedule;
+    if (s.length) { const a = s[0].at, b = s[s.length - 1].at; $("dates").textContent = dayKey(a) === dayKey(b) ? fmtDay(a) : fmtDay(a) + " – " + fmtDay(b); }
+    else $("dates").textContent = "Information Systems";
+    const ol = $("phases");
+    ol.classList.toggle("admin", adm());
+    const idx = PHASES.findIndex((p) => p.id === c.phase);
+    ol.replaceChildren(...PHASES.map((p, i) => {
+      const cls = "phase" + (i < idx ? " done" : i === idx ? " now" : "");
+      const inner = [shapeSvg(p.shape, i < idx ? "var(--soft)" : p.color), h("span", { class: "phase-name" }, p.name), h("span", { class: "phase-n" }, String(i + 1))];
+      const body = adm()
+        ? h("button", { type: "button", class: "phase-btn", title: i === idx ? "Current phase" : "Switch to " + p.name, "aria-current": i === idx ? "step" : null, onclick: () => setPhase(p.id) }, inner)
+        : h("div", { class: "phase-btn", "aria-current": i === idx ? "step" : null }, inner);
+      return h("li", { class: cls, style: "--pc:" + p.color }, body);
+    }));
+    $("settingsBtn").hidden = !adm();
+  }
+  function tickNext() {
+    const c = cfg(), now = Date.now();
+    const next = c.schedule.find((s) => s.at > now);
+    if (!c.schedule.length) { $("nextLabel").textContent = "Now"; $("nextTime").textContent = PHASES.find((p) => p.id === c.phase).name; return; }
+    if (!next) { $("nextLabel").textContent = "All done"; $("nextTime").textContent = "That's a wrap"; return; }
+    $("nextLabel").replaceChildren("Next: ", h("b", null, next.title), " at " + fmtTime(next.at));
+    let d = Math.max(0, Math.floor((next.at - now) / 1000));
+    const days = Math.floor(d / 86400); d -= days * 86400;
+    const hh = Math.floor(d / 3600), mm = Math.floor((d % 3600) / 60), ss = d % 60;
+    const el = $("nextTime");
+    if (days > 0) el.replaceChildren(String(days), h("span", { class: "unit" }, "d"), pad(hh), h("span", { class: "unit" }, "h"), pad(mm), h("span", { class: "unit" }, "m"));
+    else el.textContent = pad(hh) + ":" + pad(mm) + ":" + pad(ss);
+  }
+
+  /* ---------- Schedule + rubric ---------- */
+  function nowIndex(s, now) {
+    let cur = -1;
+    s.forEach((it, i) => { if (it.at <= now && dayKey(it.at) === dayKey(now)) cur = i; });
+    if (cur < 0) return -1;
+    const nx = s[cur + 1];
+    if (!nx || dayKey(nx.at) !== dayKey(now)) return now - s[cur].at < 2 * 3600000 ? cur : -1;
+    return cur;
+  }
+  let lastNowIdx = -2;
+  function renderSchedule(c) {
+    const box = $("schedule"), now = Date.now(), s = c.schedule;
+    if (!s.length) box.replaceChildren(h("p", { class: "empty-note", style: "margin-bottom:12px" }, adm() ? "Add deadlines in Settings." : "No dates yet."));
+    else {
+      const cur = nowIndex(s, now); lastNowIdx = cur;
+      const days = [];
+      s.forEach((it, i) => { const k = dayKey(it.at); if (!days.length || days[days.length - 1].k !== k) days.push({ k, at: it.at, items: [] }); days[days.length - 1].items.push({ ...it, i }); });
+      box.replaceChildren(...days.map((d, di) => h("div", { class: "day" },
+        h("span", { class: "day-name", style: "--dc:" + [COLORS[2], COLORS[1], COLORS[3], COLORS[4]][di % 4] }, fmtDay(d.at)),
+        d.items.map((it) => {
+          const isNow = it.i === cur, past = !isNow && (s[it.i + 1] ? s[it.i + 1].at <= now : it.at < now - 3600000);
+          return h("div", { class: "slot" + (isNow ? " now" : past ? " past" : "") },
+            h("span", { class: "t" }, fmtTime(it.at).replace(/\s?(AM|PM)$/i, (m) => m.trim().toLowerCase())),
+            h("span", { class: "what" }, h("b", null, it.title || "Untitled"), isNow ? h("span", { class: "now-tag" }, "NOW") : null, it.where ? h("span", { class: "where" }, it.where) : null));
+        }))));
+    }
+    $("rubric").replaceChildren(h("b", null, "Rubric"), h("ol", null, c.criteria.map((x) => h("li", null, x))),
+      h("p", null, "Each scored 1–5, plus one strength and one suggestion. " + (c.cross ? "Review any group except your own." : "Review every group in your section except your own.")));
+  }
+
+  /* ---------- Results banner ---------- */
+  function renderWinners(c, list, agg) {
+    const box = $("winners");
+    if (c.phase !== "results") { box.replaceChildren(); S.revealed = false; return; }
+    const scored = (arr) => arr.filter((p) => agg[p.id].count);
+    const awards = SECTIONS.map((sec) => { const top = scored(list.filter((p) => p.section === sec)).sort((a, b) => agg[b.id].avg - agg[a.id].avg)[0]; return { name: "Top in Section " + sec, p: top, line: top ? label(top) + " · " + fix1(agg[top.id].avg) + " / 5 from " + agg[top.id].count + " reviews" : "" }; });
+    c.criteria.forEach((cr, i) => {
+      const best = scored(list).sort((a, b) => agg[b.id].crit[i] - agg[a.id].crit[i])[0];
+      awards.push({ name: "Best on " + cr.toLowerCase(), p: best, line: best ? label(best) + " · " + fix1(agg[best.id].crit[i]) + " / 5" : "" });
+    });
+    const reveal = !S.revealed && S.booted; S.revealed = true;
+    box.replaceChildren(h("div", { class: "winners" },
+      h("div", { class: "sec-head" }, h("h2", null, "Results")),
+      h("div", { class: "awards" }, awards.map((a, i) => h("div", { class: "award" + (reveal ? " reveal" : ""), style: "--ac:" + COLORS[i % COLORS.length] + (reveal ? ";animation-delay:" + i * 140 + "ms" : "") },
+        shapeSvg("star", "rgba(255,255,255,.6)", "burst"),
+        h("span", { class: "cat" }, a.name),
+        a.p ? h("span", { class: "proj" }, a.p.title) : h("span", { class: "proj tbd" }, "No reviews yet"),
+        a.p ? h("span", { class: "by" }, a.line) : null)))));
+    if (reveal) setTimeout(() => { const r = box.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) confetti(r.left + r.width / 2, r.top + 60, 40); }, 300);
+  }
+
+  /* ---------- Your bar ---------- */
+  function eligible(p, c) {
+    const mine = myGroupId(), sec = mySection();
+    if (!mine || p.id === mine) return false;
+    return c.cross || p.section === sec;
+  }
+  function renderYou(c, list, agg) {
+    const bar = $("you"), st = myStudent(), myP = st ? list.find((p) => p.id === st.group) : null;
+    const phase = PHASES.find((p) => p.id === c.phase);
+    bar.style.setProperty("--pc", phase.color);
+    const parts = [shapeSvg(phase.shape, "var(--surface)", "you-shape")];
+    let k, v, s = "", ctas = [];
+    if (!st) {
+      k = "Teacher view"; v = "You're logged in as the teacher";
+      s = "Students log in with their section and roll number, then review the other groups. Their progress shows below.";
+      ctas.push(h("button", { type: "button", class: "btn ghost small", style: "box-shadow:none;color:inherit", onclick: logout }, "Log out"));
+    } else if (c.phase === "review") {
+      const pool = list.filter((p) => eligible(p, c)), done = pool.filter((p) => myReviews()[p.id]).length;
+      k = st.name + " · Group " + label(myP);
+      v = h("span", null, h("span", { class: "pips" }, pool.map((p) => h("span", { class: "pip" + (myReviews()[p.id] ? " on" : ""), title: label(p) }))), done + " of " + pool.length + " groups reviewed");
+      s = pool.length && done >= pool.length ? "All done. You can still edit your reviews until review closes." : (c.cross ? "Review every group except your own." : "Review every group in Section " + st.section + " except your own.");
+      const nextP = pool.find((p) => !myReviews()[p.id]);
+      if (nextP) ctas.push(h("button", { type: "button", class: "btn ink", onclick: () => openReview(nextP) }, done ? "Review next" : "Start reviewing"));
+      if (myP && !isReady(myP)) ctas.push(h("button", { type: "button", class: "btn", onclick: () => openSubmit(myP) }, "Add your link"));
+    } else if (c.phase === "results") {
+      const a = agg[myP.id];
+      k = st.name + " · Group " + label(myP); v = a.count ? "Your group: " + fix1(a.avg) + " / 5 from " + a.count + " reviews" : "Your group has no reviews yet";
+      s = myP.title;
+      if (a.fb.length) ctas.push(h("button", { type: "button", class: "btn ink", onclick: () => openFeedback(myP, a) }, "Read your feedback"));
+    } else {
+      k = st.name + " · Group " + label(myP); v = myP.title;
+      s = isReady(myP) ? "Submission added. Reviewers will open your link." : "Add a link so reviewers can open your work.";
+      ctas.push(h("button", { type: "button", class: "btn " + (isReady(myP) ? "" : "ink"), onclick: () => openSubmit(myP) }, isReady(myP) ? "Edit submission" : "Add submission"));
+    }
+    if (st && !S.preview) ctas.push(h("button", { type: "button", class: "btn ghost small", style: "box-shadow:none;color:inherit", onclick: startChangePassword }, "Change password"));
+    if (st) ctas.push(h("button", { type: "button", class: "btn ghost small", style: "box-shadow:none;color:inherit", onclick: logout }, "Log out"));
+    parts.push(h("div", { class: "you-text" }, h("span", { class: "k" }, k), h("span", { class: "v" }, v), s ? h("span", { class: "s" }, s) : null));
+    if (ctas.length) parts.push(h("div", { class: "acts" }, ctas));
+    bar.replaceChildren(...parts);
+  }
+
+  /* ---------- Teacher panel ---------- */
+  function teacherData(c, list, agg) {
+    const rows = Object.values(STUDENTS).map((st) => {
+      const items = itemsOf(st.roll);
+      const uid = S.logins[String(st.roll)] || S.reviews[String(st.roll)];
+      const pool = list.filter((p) => p.id !== st.group && (c.cross || p.section === st.section));
+      const done = pool.filter((p) => items[p.id]).length;
+      return { ...st, joined: !!uid, done, total: pool.length };
+    });
+    return rows;
+  }
+  function copyText(text, okMsg) {
+    try { navigator.clipboard.writeText(text).then(() => toast(okMsg), () => toast("Couldn't copy. Try again.")); }
+    catch (e) { toast("Couldn't copy."); }
+  }
+  const csvCell = (v) => { const s = String(v == null ? "" : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  function renderTeacher(c, list, agg) {
+    const box = $("teach");
+    box.hidden = !adm();
+    if (!adm()) return;
+    const rows = teacherData(c, list, agg);
+    const joined = rows.filter((r) => r.joined).length;
+    const complete = rows.filter((r) => r.total && r.done >= r.total).length;
+    const totalReviews = Object.values(agg).reduce((x, a) => x + a.count, 0);
+    const submitted = list.filter(isReady).length;
+    const pendingBySec = SECTIONS.map((sec) => {
+      const p = rows.filter((r) => r.section === sec && r.done < r.total);
+      return h("p", { class: "pending" }, h("b", null, "Section " + sec + " still to finish (" + p.length + "): "), p.length ? p.map((r) => r.name + " (" + r.done + "/" + r.total + ")").join(", ") : "everyone is done");
+    });
+    const scoresCsv = () => [["Section", "Group", "Project", "Reviews", "Average"].concat(c.criteria)].concat(
+      list.map((p) => { const a = agg[p.id]; return [p.section, p.n, p.title, a.count, a.count ? fix1(a.avg) : ""].concat(a.crit.map((x) => x ? fix1(x) : "")); })
+    ).map((r) => r.map(csvCell).join(",")).join("\n");
+    const studentsCsv = () => [["Section", "Group", "Roll no.", "Name", "Own password set", "Reviews done", "Reviews expected"]].concat(
+      rows.sort((a, b) => a.section.localeCompare(b.section) || a.roll - b.roll).map((r) => [r.section, r.group, "PGP/30/" + r.roll, r.name, r.joined ? "Yes" : "No", r.done, r.total])
+    ).map((r) => r.map(csvCell).join(",")).join("\n");
+    box.replaceChildren(
+      h("div", { class: "teach-top" }, h("h3", null, "Teacher view"), h("button", { type: "button", class: "btn small y", onclick: startPreview }, "Preview as student")),
+      h("div", { class: "stats" },
+        h("div", { class: "stat" }, h("b", null, joined + " / " + rows.length), h("span", null, "students set their own password")),
+        h("div", { class: "stat" }, h("b", null, complete + " / " + rows.length), h("span", null, "finished all reviews")),
+        h("div", { class: "stat" }, h("b", null, String(totalReviews)), h("span", null, "reviews in")),
+        h("div", { class: "stat" }, h("b", null, submitted + " / " + list.length), h("span", null, "groups added a link"))),
+      pendingBySec,
+      h("div", { class: "acts" },
+        h("button", { type: "button", class: "btn small", onclick: () => copyText(scoresCsv(), "Group scores copied as CSV") }, "Copy group scores"),
+        h("button", { type: "button", class: "btn small", onclick: () => copyText(studentsCsv(), "Student progress copied as CSV") }, "Copy student progress"),
+        h("button", { type: "button", class: "btn small ghost", onclick: () => { S.resetOpen = !S.resetOpen; render(); if (S.resetOpen) $("resetRoll").focus(); } }, "Reset a student's password")),
+      h("div", { class: "acts", hidden: !S.resetOpen },
+        h("input", { class: "inp", id: "resetRoll", value: S.resetVal || "", oninput: (e) => { S.resetVal = e.target.value; }, placeholder: "Roll no., e.g. 402", inputmode: "numeric", style: "max-width:200px", "aria-label": "Roll number whose password to reset" }),
+        h("button", { type: "button", class: "btn small", onclick: resetPassword }, "Reset password")));
+  }
+  async function resetPassword() {
+    const roll = Number((String(S.resetVal || "").match(/(\d{1,4})\s*$/) || [])[1]);
+    const st = STUDENTS[roll];
+    if (!st) { toast("That roll number isn't on the list."); return; }
+    try {
+      const res = await api("resetpw", { pw: S.pw, roll });
+      S.resetVal = ""; S.resetOpen = false; render();
+      openAccess("New password for " + st.name, "PGP/30/" + st.roll + " · Section " + st.section + "\n\nTemporary password: " + res.password + "\n\nGive this to the student. They'll choose their own password when they log in. Their reviews are kept, and it's also in the Passwords tab of your sheet.");
+    } catch (e) { toast(refused(e)); }
+  }
+  function startPreview() { S.preview = true; S.previewRoll = null; S.previewReviews = {}; S.loginStep = "role"; render(); scrollTo(0, 0); }
+  $("pvExit").addEventListener("click", () => { S.preview = false; S.previewRoll = null; S.previewReviews = {}; S.filter = "all"; render(); scrollTo(0, 0); });
+
+  /* ---------- Cards ---------- */
+  function scoreBlock(c, a) {
+    return h("div", { class: "score" },
+      h("div", { class: "score-top" }, h("span", { class: "score-big" }, a.count ? fix1(a.avg) : "–", h("small", null, " / 5")), h("span", { class: "score-n" }, a.count + " review" + (a.count === 1 ? "" : "s"))),
+      c.criteria.map((cr, i) => h("div", { class: "crit" }, h("span", { class: "nm", title: cr }, cr), h("span", { class: "bar" }, h("i", { style: "width:" + Math.round((a.crit[i] || 0) / 5 * 100) + "%" })), h("span", { class: "v" }, a.crit[i] ? fix1(a.crit[i]) : "–"))));
+  }
+  function card(p, c, agg, ctx) {
+    const isMine = ctx.mine === p.id, a = agg[p.id];
+    const ready = isReady(p), reviewed = !!myReviews()[p.id];
+    const colorIdx = (p.n + (p.section === "H" ? 3 : 0)) % COLORS.length;
+    const enter = !S.seenCards.has(p.id) && S.booted; S.seenCards.add(p.id);
+
+    const badges = [];
+    if (isMine) badges.push(h("span", { class: "badge mine" }, "Your group"));
+    (ctx.awardMap[p.id] || []).forEach((x) => badges.push(h("span", { class: "badge prize" }, "★ " + x)));
+    if (c.phase === "review" && !isMine && reviewed) badges.push(h("span", { class: "badge done" }, "Reviewed"));
+    else if (c.phase !== "results" && !isMine) badges.push(ready ? h("span", { class: "badge ready" }, "Link added") : h("span", { class: "badge open" }, "No link yet"));
+
+    const art = p.shot ? h("img", { src: "/_blob/" + p.shot, alt: "Cover of " + p.title, loading: "lazy" }) : coverSvg(p.id, colorIdx);
+    const pa = { class: "preview", style: "--cc:" + COLORS[colorIdx] };
+    const preview = p.demo
+      ? h("a", { ...pa, href: p.demo, target: "_blank", rel: "noopener noreferrer", "aria-label": "Open project " + p.title }, art, h("span", { class: "num" }, label(p)), h("span", { class: "badges" }, badges))
+      : h("div", pa, art, h("span", { class: "num" }, label(p)), h("span", { class: "badges" }, badges));
+
+    const teamEl = h("div", { class: "team" },
+      h("span", { class: "avatars" }, p.members.map(([roll, name], i) => h("span", { class: "av", style: "background:" + COLORS[(i + colorIdx + 1) % COLORS.length], title: name }, initials(name)))),
+      h("span", { class: "team-size" }, p.members.length + " members"));
+
+    const acts = [];
+    if (adm() && c.phase !== "results") acts.push(h("button", { type: "button", class: "btn ghost small", onclick: () => openSubmit(p) }, "Edit"));
+    if (c.phase === "submit") {
+      if (isMine) acts.push(h("button", { type: "button", class: "btn small " + (ready ? "" : "g"), onclick: () => openSubmit(p) }, ready ? "Edit" : "Add link"));
+      else if (p.demo) acts.push(h("a", { class: "btn small", href: p.demo, target: "_blank", rel: "noopener noreferrer" }, "Open"));
+    } else if (c.phase === "review") {
+      if (adm()) acts.push(h("span", { class: "rev-n" }, a.count + " review" + (a.count === 1 ? "" : "s")));
+      if (isMine) { if (!ready) acts.push(h("button", { type: "button", class: "btn small g", onclick: () => openSubmit(p) }, "Add link")); }
+      else if (!ctx.st) { /* teacher */ }
+      else if (eligible(p, c)) acts.push(h("button", { type: "button", class: "btn small " + (reviewed ? "" : "p"), onclick: () => openReview(p) }, reviewed ? "Edit review" : "Review"));
+      else acts.push(h("span", { class: "rev-n" }, "Section " + p.section));
+    } else {
+      const canRead = isMine || adm() || c.showAll;
+      if (canRead && a.fb.length) acts.push(h("button", { type: "button", class: "btn small", onclick: () => openFeedback(p, a) }, "Feedback (" + a.fb.length + ")"));
+    }
+
+    return h("article", { class: "card" + (enter ? " enter" : ""), "data-id": p.id, style: "--cc:" + COLORS[colorIdx] + (enter ? ";animation-delay:" + Math.min(ctx.i, 10) * 40 + "ms" : "") },
+      preview,
+      h("div", { class: "card-body" },
+        p.opt ? h("span", { class: "opt" }, p.opt) : null,
+        h("h3", null, p.title),
+        p.topic ? h("p", { class: "pitch" }, p.topic) : null,
+        p.summary && c.phase !== "results" ? h("p", { class: "summary" }, p.summary) : null,
+        c.phase === "results" ? scoreBlock(c, a) : null,
+        h("p", { class: "names" }, p.members.map((m) => m[1]).join(", ")),
+        h("div", { class: "card-foot" }, teamEl, h("div", { class: "actions" }, acts))));
+  }
+
+  function renderProjects(c, list, agg) {
+    const grid = $("grid");
+    const awardMap = {};
+    if (c.phase === "results") SECTIONS.forEach((sec) => {
+      const top = list.filter((p) => p.section === sec && agg[p.id].count).sort((a, b) => agg[b.id].avg - agg[a.id].avg)[0];
+      if (top) awardMap[top.id] = ["Top in " + sec];
+    });
+    const ctx = { mine: myGroupId(), st: myStudent(), awardMap, i: 0 };
+    const view = viewSection(c);
+    let shown = view === "all" ? list : list.filter((p) => p.section === view);
+    if (c.phase === "review" && ctx.st) shown = shown.slice().sort((a, b) => (eligible(b, c) && !myReviews()[b.id]) - (eligible(a, c) && !myReviews()[a.id]) || a.section.localeCompare(b.section) || a.n - b.n);
+    if (c.phase === "results") shown = shown.slice().sort((a, b) => agg[b.id].avg - agg[a.id].avg);
+    $("projCount").textContent = String(shown.length);
+    grid.replaceChildren(...shown.map((p) => { const el = card(p, c, agg, ctx); ctx.i++; return el; }));
+  }
+
+  // Students see only their own section, unless cross-section review is on. The teacher sees both.
+  function viewSection(c) {
+    const st = myStudent();
+    if (st && !adm() && !c.cross) return st.section;
+    return S.filter;
+  }
+  function render() {
+    const c = cfg(), list = groupList(), agg = aggregate(list, c);
+    const st = myStudent();
+    const teacherPending = false;
+    const needLogin = (!adm() && !st) || (S.changing && !S.preview);
+    if (needLogin && S.loginStep === "student" && !$("stepStudent").hidden) { /* stay */ }
+    $("login").hidden = !needLogin; $("app").hidden = needLogin;
+    $("pvBar").hidden = !S.preview;
+    $("pvWho").textContent = S.preview && st ? "Previewing as " + st.name + " (PGP/30/" + st.roll + ", Section " + st.section + ")" : "Preview: the start screen";
+    if (needLogin) { renderLogin(teacherPending); return; }
+    const view = viewSection(c);
+    $("filters").hidden = !!(st && !adm() && !c.cross);
+    $("secTag").textContent = view === "all" ? "Sections G & H" : "Section " + view;
+    document.title = (view === "all" ? "IS Group Projects" : "Section " + view + " · IS Group Projects") + ": Peer Review";
+    renderHeader(c); tickNext(); renderSchedule(c); renderWinners(c, list, agg); renderYou(c, list, agg); renderTeacher(c, list, agg); renderProjects(c, list, agg);
+    document.querySelectorAll("#filters button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === S.filter)));
+  }
+  $("filters").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-f]"); if (!b) return;
+    S.filter = b.dataset.f; try { localStorage.setItem("is-pr-filter", S.filter); } catch (er) {}
+    render();
+  });
+
+  /* ---------- Login ---------- */
+  function renderLogin(teacherPending) {
+    const step = ["student", "teacher", "pw"].includes(S.loginStep) ? S.loginStep : "role";
+    $("stepRole").hidden = step !== "role"; $("stepStudent").hidden = step !== "student"; $("stepTeacher").hidden = step !== "teacher"; $("stepPw").hidden = step !== "pw";
+    if (step === "pw" && S.pwRoll) {
+      const st = STUDENTS[S.pwRoll], first = st.name.split(" ")[0];
+      $("pwLead").textContent = S.changing ? "Choose a new password, " + first + "." : "Welcome, " + first + "! Before you start, choose your own password.";
+      $("pw1L").textContent = "New password";
+      $("pw2Wrap").hidden = false;
+      $("pwNote").textContent = "Use 4 or more characters. You'll need it every time you log in, so don't share it.";
+      $("pwBtn").textContent = "Save password";
+    }
+  }
+  $("roleStudent").addEventListener("click", () => { $("rErr").textContent = ""; S.loginStep = "student"; render(); setTimeout(() => { const r = document.querySelector('#loginForm input[name="lsec"]:checked'); (r ? $("lRoll") : document.querySelector('#loginForm input[name="lsec"]')).focus(); }, 30); });
+  $("lBack").addEventListener("click", () => { S.loginStep = "role"; $("lErr").textContent = ""; render(); });
+  $("roleTeacher").addEventListener("click", () => {
+    $("rErr").textContent = "";
+    if (S.preview) { $("pvExit").click(); return; }
+    S.loginStep = "teacher"; $("tErr").textContent = ""; render(); setTimeout(() => $("tPw").focus(), 30);
+  });
+  $("tBack").addEventListener("click", () => { S.loginStep = "role"; render(); });
+  $("pwBack").addEventListener("click", () => {
+    $("pwErr").textContent = ""; $("pw1").value = ""; $("pw2").value = "";
+    if (S.changing) { S.changing = false; S.loginStep = "role"; S.pwRoll = null; render(); return; }
+    S.loginStep = "student"; S.pwRoll = null; S.changeToken = ""; render();
+  });
+  async function studentPwLogin() {
+    const err = $("pwErr"), roll = S.pwRoll;
+    const pw = $("pw1").value;
+    if (pw.length < 4 || pw.length > 64) { err.textContent = API_ERRORS.bad_password; $("pw1").focus(); return; }
+    if (pw !== $("pw2").value) { err.textContent = "The two passwords don't match."; $("pw2").focus(); return; }
+    if (!gate()) return;
+    $("pwBtn").disabled = true; err.textContent = "";
+    try {
+      const res = await api("changepw", { roll, token: S.changeToken, newPassword: pw });
+      const st = STUDENTS[roll], was = S.changing;
+      S.role = "student"; S.roll = roll; S.token = res.token; S.filter = st.section; saveWho();
+      $("pw1").value = ""; $("pw2").value = ""; S.loginStep = "role"; S.pwRoll = null; S.changeToken = ""; S.changing = false;
+      toast(was ? "Password changed" : "Password saved. Welcome, " + st.name.split(" ")[0] + "!");
+      render(); scrollTo(0, 0); refresh();
+    } catch (e) { err.textContent = refused(e); }
+    $("pwBtn").disabled = false;
+  }
+  function startChangePassword() {
+    if (!S.token || !S.roll) return;
+    S.changing = true; S.pwRoll = S.roll; S.changeToken = S.token; S.loginStep = "pw"; $("pwErr").textContent = "";
+    render(); scrollTo(0, 0); setTimeout(() => $("pw1").focus(), 30);
+  }
+
+  async function teacherLogin() {
+    const pw = $("tPw").value;
+    if (!pw) { $("tErr").textContent = "Enter the password."; return; }
+    if (!gate()) return;
+    $("tBtn").disabled = true; $("tErr").textContent = "";
+    try {
+      await api("teacher", { pw });
+      S.pw = pw; try { sessionStorage.setItem("is-pr-pw", pw); } catch (e) {}
+      S.role = "teacher"; S.roll = null; saveWho(); S.filter = "all"; $("tPw").value = "";
+      await refresh(); render(); scrollTo(0, 0);
+    } catch (e) { $("tErr").textContent = refused(e); }
+    $("tBtn").disabled = false;
+  }
+  $("lRoll").addEventListener("input", () => { $("lErr").textContent = ""; });
+  document.querySelectorAll('#loginForm input[name="lsec"]').forEach((r) => r.addEventListener("change", () => { $("lErr").textContent = ""; $("lRoll").focus(); }));
+  $("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (S.loginStep === "teacher") { teacherLogin(); return; }
+    if (S.loginStep === "pw") { studentPwLogin(); return; }
+    if (S.loginStep !== "student") return;
+    const err = $("lErr");
+    const r = document.querySelector('#loginForm input[name="lsec"]:checked');
+    if (!r) { err.textContent = "Choose your section."; return; }
+    const digits = ($("lRoll").value.match(/(\d{1,4})\s*$/) || [])[1];
+    const roll = Number(digits);
+    if (!digits) { err.textContent = "Enter your roll number, for example 402."; $("lRoll").focus(); return; }
+    const st = STUDENTS[roll];
+    if (!st) { err.textContent = "PGP/30/" + roll + " isn't on the IS group list. Check the number or ask your teacher."; return; }
+    if (st.section !== r.value) { err.textContent = "PGP/30/" + roll + " is in Section " + st.section + ", not " + r.value + "."; return; }
+    if (S.preview) { $("lRoll").value = ""; $("lPw").value = ""; S.filter = st.section; S.previewRoll = roll; S.previewReviews = {}; render(); scrollTo(0, 0); return; }
+    const pw = $("lPw").value;
+    if (!pw) { err.textContent = "Enter your password."; $("lPw").focus(); return; }
+    if (!gate()) return;
+    $("lBtn").disabled = true;
+    try {
+      const res = await api("login", { roll, password: pw });
+      $("lRoll").value = ""; $("lPw").value = "";
+      if (res.mustChange) {
+        S.pwRoll = roll; S.changeToken = res.token; S.changing = false; S.loginStep = "pw"; $("pwErr").textContent = "";
+        render(); setTimeout(() => $("pw1").focus(), 30);
+      } else {
+        S.role = "student"; S.roll = roll; S.token = res.token; S.filter = st.section; saveWho();
+        S.loginStep = "role"; S.reviews = {}; S.revLoaded = false;
+        toast("Welcome back, " + st.name.split(" ")[0] + "!");
+        render(); scrollTo(0, 0); refresh();
+      }
+    } catch (ex) { err.textContent = refused(ex); }
+    $("lBtn").disabled = false;
+  });
+  function logout() {
+    if (S.preview) { S.previewRoll = null; S.loginStep = "role"; render(); scrollTo(0, 0); return; }
+    S.role = null; S.roll = null; S.token = ""; S.loginStep = "role"; saveWho();
+    S.pw = ""; try { sessionStorage.removeItem("is-pr-pw"); } catch (e) {}
+    S.reviews = {}; S.logins = {};
+    try { localStorage.removeItem("is-pr-filter"); } catch (e) {}
+    S.filter = "all"; render(); scrollTo(0, 0); toast("Logged out");
+  }
+
+  async function setPhase(id) {
+    if (!adm() || cfg().phase === id || !gate()) return;
+    try {
+      await api("config", { pw: S.pw, config: { ...baseConfig(), phase: id } });
+      toast("Phase: " + PHASES.find((p) => p.id === id).name);
+      await refresh();
+    } catch (e) { toast(refused(e)); }
+  }
+  function baseConfig() {
+    const c = cfg();
+    return { name: c.name, phase: c.phase, cross: c.cross, showAll: c.showAll, criteria: c.criteria.slice(), schedule: c.schedule.map((s) => ({ ...s })) };
+  }
+
+  /* ---------- Submit dialog ---------- */
+  let subProj = null, shotBlob = null, shotUrl = "";
+  function setDropImage(src) {
+    const d = $("drop");
+    d.querySelectorAll("img").forEach((i) => i.remove());
+    if (src) d.prepend(h("img", { src, alt: "" }));
+    d.classList.toggle("has", !!src);
+    $("dropSwap").hidden = !src || !S.assets;
+  }
+  function openSubmit(p) {
+    if (!gate()) return;
+    if (p.id !== myGroupId() && !adm()) { toast("Only members of " + label(p) + " can edit this."); return; }
+    subProj = p; shotBlob = null;
+    if (shotUrl) { URL.revokeObjectURL(shotUrl); shotUrl = ""; }
+    $("subT").textContent = "Group " + label(p) + " submission";
+    $("sTitle").value = p.title; $("sDemo").value = p.demo || ""; $("sSummary").value = p.summary || ""; $("subErr").textContent = "";
+    $("drop").hidden = !S.assets && !p.shot;
+    setDropImage(p.shot ? "/_blob/" + p.shot : "");
+    openDlg($("subDlg"));
+    setTimeout(() => $("sDemo").focus(), 30);
+  }
+  async function takeImage(file) {
+    if (!file || !/^image\/(png|jpe?g|webp|gif)$/.test(file.type)) { $("subErr").textContent = "Use PNG, JPEG, WebP or GIF."; return; }
+    if (!S.assets) { $("subErr").textContent = "Image uploads aren't available. Add a link instead."; return; }
+    $("subErr").textContent = "";
+    shotBlob = await shrink(file);
+    if (shotUrl) URL.revokeObjectURL(shotUrl);
+    shotUrl = URL.createObjectURL(shotBlob);
+    setDropImage(shotUrl);
+  }
+  async function shrink(file) {
+    if (file.type === "image/gif") return file;
+    try {
+      const bmp = await createImageBitmap(file);
+      const scale = Math.min(1, 1600 / bmp.width);
+      if (scale === 1 && file.size < 1.5e6) return file;
+      const cv = h("canvas", { width: Math.round(bmp.width * scale), height: Math.round(bmp.height * scale) });
+      cv.getContext("2d").drawImage(bmp, 0, 0, cv.width, cv.height);
+      const out = await new Promise((res) => cv.toBlob(res, "image/webp", 0.86));
+      return out || file;
+    } catch (e) { return file; }
+  }
+  const drop = $("drop");
+  drop.addEventListener("click", (e) => { if (e.target.closest("#dropSwap") || !drop.classList.contains("has")) $("shotFile").click(); });
+  drop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("shotFile").click(); } });
+  $("shotFile").addEventListener("change", (e) => { const f = e.target.files && e.target.files[0]; if (f) takeImage(f); e.target.value = ""; });
+  ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, () => drop.classList.remove("over")));
+  drop.addEventListener("drop", (e) => { e.preventDefault(); const f = e.dataTransfer && e.dataTransfer.files[0]; if (f) takeImage(f); });
+  $("subDlg").addEventListener("paste", (e) => {
+    const item = [...(e.clipboardData ? e.clipboardData.items : [])].find((i) => i.kind === "file" && i.type.startsWith("image/"));
+    if (item) { e.preventDefault(); takeImage(item.getAsFile()); }
+  });
+  $("subCancel").addEventListener("click", () => closeDlg($("subDlg")));
+  $("subForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const p = subProj; if (!p) return;
+    if (S.preview) { closeDlg($("subDlg")); toast("Preview: submission not saved"); return; }
+    const title = $("sTitle").value.trim(), demo = $("sDemo").value.trim(), summary = $("sSummary").value.trim();
+    if (!title) { $("subErr").textContent = "Add a project name."; $("sTitle").focus(); return; }
+    if (demo && !safeUrl(demo)) { $("subErr").textContent = "Link must start with https://"; $("sDemo").focus(); return; }
+    $("subSave").disabled = true;
+    try {
+      await api("sub", { group: p.id, title, demo, summary, roll: myRoll(), token: S.token, pw: adm() ? S.pw : "" });
+      S.subs[p.id] = { title, demo, summary };
+      refresh();
+      const r = $("subSave").getBoundingClientRect();
+      closeDlg($("subDlg"));
+      confetti(r.left + r.width / 2, r.top, 30);
+      toast("Saved");
+    } catch (err) {
+      $("subErr").textContent = err && err.code === "unsupported_type" ? (err.message || "That file type isn't allowed.") : err && err.code && /size|large|quota/.test(err.code) ? "Upload failed. Try a smaller image." : refused(err);
+    }
+    drop.classList.remove("busy");
+    $("subSave").disabled = false;
+  });
+
+  /* ---------- Review dialog ---------- */
+  let revProj = null;
+  function openReview(p) {
+    if (!gate()) return;
+    if (!myStudent()) return;
+    const c = cfg();
+    if (!eligible(p, c)) { toast(p.id === myGroupId() ? "You can't review your own group." : "You review groups in Section " + mySection() + "."); return; }
+    if (!S.revLoaded && !S.preview) { toast("Still loading your reviews…"); return; }
+    revProj = p;
+    const prev = myReviews()[p.id] || {};
+    const s = Array.isArray(prev.s) ? prev.s : [];
+    $("revT").textContent = label(p) + " · " + p.title;
+    $("revRows").replaceChildren(...c.criteria.map((cr, i) => h("fieldset", { class: "rate" },
+      h("legend", null, cr),
+      h("div", { class: "rate-row" }, [1, 2, 3, 4, 5].map((n) => h("label", null,
+        h("input", { type: "radio", name: "c" + i, value: String(n), checked: Number(s[i]) === n ? true : null, "aria-label": cr + ": " + n }),
+        h("span", null, String(n))))),
+      h("div", { class: "rate-ends" }, h("span", null, "Needs work"), h("span", null, "Excellent")))));
+    $("rPlus").value = str(prev.plus, 400); $("rMinus").value = str(prev.minus, 400);
+    $("revErr").textContent = "";
+    $("revSave").textContent = myReviews()[p.id] ? "Update review" : "Save review";
+    openDlg($("revDlg"));
+  }
+  $("revCancel").addEventListener("click", () => closeDlg($("revDlg")));
+  let revQ = Promise.resolve();
+  $("revForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const p = revProj, c = cfg(); if (!p) return;
+    const scores = c.criteria.map((_, i) => { const r = document.querySelector('#revForm input[name="c' + i + '"]:checked'); return r ? Number(r.value) : 0; });
+    const missing = scores.findIndex((v) => !v);
+    if (missing >= 0) { $("revErr").textContent = "Score “" + c.criteria[missing] + "”."; return; }
+    const plus = $("rPlus").value.trim().slice(0, 400), minus = $("rMinus").value.trim().slice(0, 400);
+    if (!plus || !minus) { $("revErr").textContent = "Write one strength and one suggestion."; return; }
+    const first = !myReviews()[p.id];
+    const items = { ...myReviews(), [p.id]: { s: scores, plus, minus, at: Date.now() } };
+    if (S.preview) { S.previewReviews = items; closeDlg($("revDlg")); toast("Preview: review not saved"); render(); return; }
+    const key = String(myRoll());
+    S.reviews[key] = { items, at: Date.now() };
+    const btn = $("revSave").getBoundingClientRect();
+    closeDlg($("revDlg"));
+    if (first) confetti(btn.left + btn.width / 2, btn.top, 22);
+    toast(first ? "Review saved" : "Review updated");
+    render();
+    S.pending++;
+    revQ = revQ.then(() => api("review", { roll: myRoll(), token: S.token, group: p.id, s: scores, plus, minus }))
+      .catch((err) => { toast("Review not saved: " + refused(err)); })
+      .finally(() => { S.pending--; refresh(); });
+  });
+
+  /* ---------- Feedback dialog ---------- */
+  function openFeedback(p, a) {
+    $("fbT").textContent = "Feedback for " + label(p) + " · " + p.title;
+    $("fbList").replaceChildren(
+      h("p", null, a.count + " review" + (a.count === 1 ? "" : "s") + " · average " + fix1(a.avg) + " / 5. Names are hidden."),
+      ...a.fb.map((f) => h("div", { class: "fb-item" },
+        f.plus ? h("span", { class: "k" }, "Did well") : null, f.plus ? h("span", null, f.plus) : null,
+        f.minus ? h("span", { class: "k" }, "To improve") : null, f.minus ? h("span", null, f.minus) : null)));
+    openDlg($("fbDlg"));
+  }
+  $("fbOk").addEventListener("click", () => closeDlg($("fbDlg")));
+
+  /* ---------- Settings ---------- */
+  function schedRow(s) {
+    const row = h("div", { class: "srow" },
+      h("input", { class: "inp mono", type: "datetime-local", value: s && s.at ? toLocalInput(s.at) : "", "aria-label": "Date and time" }),
+      h("input", { class: "inp", maxlength: "60", placeholder: "What", value: s ? s.title : "", "aria-label": "What" }),
+      h("input", { class: "inp", maxlength: "40", placeholder: "Where", value: s ? s.where : "", "aria-label": "Where" }),
+      h("button", { type: "button", class: "x", "aria-label": "Remove date", onclick: () => row.remove() }, "×"));
+    return row;
+  }
+  function critRow(v) {
+    const row = h("div", { class: "crow" },
+      h("input", { class: "inp", maxlength: "40", placeholder: "Criterion", value: v || "", "aria-label": "Criterion" }),
+      h("button", { type: "button", class: "x", "aria-label": "Remove criterion", onclick: () => row.remove() }, "×"));
+    return row;
+  }
+  $("settingsBtn").addEventListener("click", () => {
+    if (!gate()) return;
+    const c = baseConfig();
+    $("sName").value = c.name; $("sCross").checked = c.cross; $("sShowAll").checked = c.showAll;
+    $("cRows").replaceChildren(...c.criteria.map(critRow));
+    $("sRows").replaceChildren(...c.schedule.map(schedRow));
+    $("sErr").textContent = "";
+    openDlg($("setDlg"));
+  });
+  $("cAddRow").addEventListener("click", () => { if ($("cRows").children.length >= 6) { $("sErr").textContent = "Up to 6 criteria."; return; } const r = critRow(""); $("cRows").append(r); r.querySelector("input").focus(); });
+  $("sAddRow").addEventListener("click", () => { const last = [...$("sRows").querySelectorAll("input[type=datetime-local]")].pop(); const base = last && last.value ? new Date(last.value).getTime() + DAY : null; const r = schedRow(base ? { at: base, title: "", where: "" } : null); $("sRows").append(r); r.querySelectorAll("input")[1].focus(); });
+  $("sCancel").addEventListener("click", () => closeDlg($("setDlg")));
+  $("setForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = $("sName").value.trim();
+    if (!name) { $("sErr").textContent = "Add a name."; $("sName").focus(); return; }
+    const criteria = [...$("cRows").querySelectorAll("input")].map((i) => i.value.trim().slice(0, 40)).filter(Boolean).slice(0, 6);
+    if (!criteria.length) { $("sErr").textContent = "Add at least one rubric criterion."; return; }
+    const schedule = [];
+    for (const r of $("sRows").children) {
+      const [d, w, wh] = r.querySelectorAll("input");
+      if (!d.value && !w.value.trim()) continue;
+      const ms = new Date(d.value).getTime();
+      if (!Number.isFinite(ms)) { $("sErr").textContent = "Every date needs a time."; d.focus(); return; }
+      schedule.push({ at: ms, title: w.value.trim().slice(0, 60), where: wh.value.trim().slice(0, 40) });
+    }
+    schedule.sort((a, b) => a.at - b.at);
+    const doc = { name, cross: $("sCross").checked, showAll: $("sShowAll").checked, criteria, schedule, phase: cfg().phase };
+    $("sSave").disabled = true;
+    try { await api("config", { pw: S.pw, config: doc }); closeDlg($("setDlg")); toast("Saved"); await refresh(); }
+    catch (err) { $("sErr").textContent = refused(err); }
+    $("sSave").disabled = false;
+  });
+
+  /* ---------- Clock ---------- */
+  setInterval(() => {
+    tickNext();
+    const c = cfg();
+    if (nowIndex(c.schedule, Date.now()) !== lastNowIdx) renderSchedule(c);
+  }, 1000);
+
+  /* ---------- Boot ---------- */
+  drawPosterShapes();
+  render();
+  let refreshing = null;
+  async function refresh() {
+    if (!S.live) return;
+    if (refreshing) return refreshing;
+    refreshing = (async () => {
+      try {
+        const res = await api("state", { roll: S.role === "student" ? S.roll : "", token: S.role === "student" ? S.token : "", pw: S.role === "teacher" ? S.pw : "" });
+        if (S.role === "student" && !res.student) { S.role = null; S.roll = null; S.token = ""; S.loginStep = "role"; saveWho(); toast("Your password was reset or your login expired. Please log in again."); }
+        if (S.role === "teacher" && !res.teacher && S.pw) { S.pw = ""; S.role = null; S.loginStep = "teacher"; saveWho(); try { sessionStorage.removeItem("is-pr-pw"); } catch (e) {} toast("Please log in again."); }
+        S.config = res.config || null; S.subs = res.subs || {}; S.logins = res.logins || {};
+        if (!S.pending) S.reviews = res.reviews || {};
+        S.revLoaded = true;
+      } catch (e) { if (!S.booted2) toast("Couldn't load the board. Check your connection."); }
+      S.booted2 = true; refreshing = null; render();
+    })();
+    return refreshing;
+  }
+  function boot() {
+    if (!S.live) { S.booted = true; render(); return; }
+    refresh();
+    setInterval(() => { if (document.visibilityState === "visible") refresh(); }, 30000);
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refresh(); });
+  }
+  boot();
+  setTimeout(() => { S.booted = true; }, 60);
+}
+</script>
+</body>
+</html>
