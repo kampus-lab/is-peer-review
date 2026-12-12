@@ -455,7 +455,7 @@ textarea.inp{resize:vertical;min-height:64px}
   /* ==========================================================
      Paste your Google Apps Script web app URL here (see README).
      ========================================================== */
-  const API_URL = "https://script.google.com/macros/s/AKfycbzREHQn3tWLImDd33Xc2AX14SDIC1zGtjfRO9OCzuPqS8W1naOcTBd8Y-8uUsX3HTFc/exec";
+  const API_URL = "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
 
   const $ = (id) => document.getElementById(id);
   const DAY = 86400000;
@@ -860,6 +860,15 @@ textarea.inp{resize:vertical;min-height:64px}
     try { navigator.clipboard.writeText(text).then(() => toast(okMsg), () => toast("Couldn't copy. Try again.")); }
     catch (e) { toast("Couldn't copy."); }
   }
+  function downloadCsv(name, text) {
+    try {
+      const url = URL.createObjectURL(new Blob(["\ufeff" + text], { type: "text/csv;charset=utf-8" }));
+      const a = h("a", { href: url, download: name });
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      toast("Downloaded " + name);
+    } catch (e) { copyText(text, "Couldn't download, so it was copied instead"); }
+  }
   const csvCell = (v) => { const s = String(v == null ? "" : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   function renderTeacher(c, list, agg) {
     const box = $("teach");
@@ -887,10 +896,10 @@ textarea.inp{resize:vertical;min-height:64px}
         h("div", { class: "stat" }, h("b", null, complete + " / " + rows.length), h("span", null, "finished all reviews")),
         h("div", { class: "stat" }, h("b", null, String(totalReviews)), h("span", null, "reviews in")),
         h("div", { class: "stat" }, h("b", null, submitted + " / " + list.length), h("span", null, "groups added a link"))),
-      pendingBySec,
+      ...pendingBySec,
       h("div", { class: "acts" },
-        h("button", { type: "button", class: "btn small", onclick: () => copyText(scoresCsv(), "Group scores copied as CSV") }, "Copy group scores"),
-        h("button", { type: "button", class: "btn small", onclick: () => copyText(studentsCsv(), "Student progress copied as CSV") }, "Copy student progress"),
+        h("button", { type: "button", class: "btn small", onclick: () => downloadCsv("IS group scores.csv", scoresCsv()) }, "Download group scores (.csv)"),
+        h("button", { type: "button", class: "btn small", onclick: () => downloadCsv("IS student review progress.csv", studentsCsv()) }, "Download student progress (.csv)"),
         h("button", { type: "button", class: "btn small ghost", onclick: () => { S.resetOpen = !S.resetOpen; render(); if (S.resetOpen) $("resetRoll").focus(); } }, "Reset a student's password")),
       h("div", { class: "acts", hidden: !S.resetOpen },
         h("input", { class: "inp", id: "resetRoll", value: S.resetVal || "", oninput: (e) => { S.resetVal = e.target.value; }, placeholder: "Roll no., e.g. 402", inputmode: "numeric", style: "max-width:200px", "aria-label": "Roll number whose password to reset" }),
