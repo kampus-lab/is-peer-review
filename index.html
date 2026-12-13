@@ -313,9 +313,18 @@ dialog[open]{animation:dlg .25s cubic-bezier(.3,1.4,.5,1)}
 .inp:focus{outline:3px solid var(--blue);outline-offset:0}
 textarea.inp{resize:vertical;min-height:64px}
 .rows{display:grid;gap:6px}
-.srow{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 30px;gap:6px;align-items:center;padding:8px;border:2px solid var(--soft);border-radius:12px}.srow .st{grid-column:1}.srow .sl{grid-column:2}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 30px;gap:6px;align-items:center;padding:8px;border:2px solid var(--soft);border-radius:12px}
 .for{display:inline-block;font-size:11px;font-weight:700;padding:0 7px;border-radius:99px;border:1.5px solid var(--edge);background:var(--surface);color:var(--ink);margin-left:6px;vertical-align:1px;white-space:nowrap}
 .slot.now .for{background:var(--surface)}
+.srow .who{grid-column:1/-1;display:grid;gap:6px}
+.whobtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:42px;padding:8px 12px;border:2px solid var(--edge);border-radius:12px;background:var(--paper);font-size:14px}
+.whobtn b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.whobtn:focus-visible{outline:3px solid var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0}
+.chips .lbl{width:100%;font-size:12px;font-weight:700;color:var(--muted);margin-top:4px}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;min-height:34px;padding:5px 11px;border:2px solid var(--edge);border-radius:99px;font-size:13px;font-weight:700;background:var(--surface);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--yellow);color:var(--on-color);box-shadow:2px 2px 0 var(--edge)}
+.chip:focus-visible{outline:3px solid var(--blue)}
 .crow{display:grid;grid-template-columns:minmax(0,1fr) 30px;gap:6px;align-items:center}
 .x{all:unset;width:30px;height:30px;display:grid;place-items:center;border-radius:99px;color:var(--faint);cursor:pointer;font-size:18px}
 .x:hover{background:var(--soft);color:var(--danger)}
@@ -431,7 +440,7 @@ textarea.inp{resize:vertical;min-height:64px}
       </div>
       <div class="dlg-section">
         <span class="lbl">Schedule and deadlines</span>
-        <span class="hint">Set each date for everyone, one section or one group. Students only see the dates that apply to them.</span>
+        <span class="hint">Set each date for everyone, or pick any mix of sections and groups under "For". Students only see the dates that apply to them.</span>
         <div class="rows" id="sRows"></div>
         <div><button type="button" class="btn small" id="sAddRow">Add date</button></div>
       </div>
@@ -458,7 +467,7 @@ textarea.inp{resize:vertical;min-height:64px}
   /* ==========================================================
      Paste your Google Apps Script web app URL here (see README).
      ========================================================== */
-  const API_URL = "https://script.google.com/macros/s/AKfycbzREHQn3tWLImDd33Xc2AX14SDIC1zGtjfRO9OCzuPqS8W1naOcTBd8Y-8uUsX3HTFc/exec";
+  const API_URL = "https://script.google.com/macros/s/AKfycbxKo0uRUFNnMYNex-FGRXf1hmOT_JYbNlr1YWaXUcnKMXgInML5g6Z__suQnEBxKjJT/exec";
 
   const $ = (id) => document.getElementById(id);
   const DAY = 86400000;
@@ -620,17 +629,26 @@ textarea.inp{resize:vertical;min-height:64px}
   function saveWho() { try { localStorage.setItem("is-pr-who", JSON.stringify(S.role ? { role: S.role, roll: S.roll, token: S.role === "student" ? S.token : "" } : null)); } catch (e) {} }
 
   // Who a schedule item is for: "all", a section ("G"/"H") or a group ("G3").
-  const validTo = (t) => (t === "G" || t === "H" || GROUP_BY_ID[t]) ? t : "all";
-  const toLabel = (t, st) => {
-    if (!t || t === "all") return "";
-    if (st && t === st.group) return "Your group";
-    return SECTIONS.includes(t) ? "Section " + t : "Group " + t[0] + pad(Number(t.slice(1)));
+  // A date can be for several sections and groups at once; stored as a list.
+  const validTo = (t) => {
+    const arr = (Array.isArray(t) ? t : [t]).filter((x) => x === "G" || x === "H" || GROUP_BY_ID[x]);
+    return arr.length && !(Array.isArray(t) ? t : [t]).includes("all") ? [...new Set(arr)] : ["all"];
+  };
+  const isAll = (to) => !to || !to.length || to.includes("all");
+  const gName = (id) => id[0] + pad(Number(id.slice(1)));
+  const toLabel = (to, st) => {
+    if (isAll(to)) return "";
+    if (st) return to.includes(st.group) ? "Your group" : to.includes(st.section) ? "Section " + st.section : "";
+    const secs = to.filter((x) => SECTIONS.includes(x)).map((x) => "Section " + x);
+    const grs = to.filter((x) => GROUP_BY_ID[x]).map(gName);
+    const parts = secs.concat(grs.length > 4 ? [grs.length + " groups"] : grs.length === 1 && !secs.length ? ["Group " + grs[0]] : grs);
+    return parts.join(", ");
   };
   // The dates this viewer should see: a student sees their own section's and group's; the teacher sees all.
   function vsched(c) {
     const st = myStudent();
     if (!st) return c.schedule;
-    return c.schedule.filter((x) => !x.to || x.to === "all" || x.to === st.section || x.to === st.group);
+    return c.schedule.filter((x) => isAll(x.to) || x.to.includes(st.section) || x.to.includes(st.group));
   }
   function cfg() {
     const c = S.config;
@@ -1296,18 +1314,33 @@ textarea.inp{resize:vertical;min-height:64px}
 
   /* ---------- Settings ---------- */
   function schedRow(s) {
-    const to = s && s.to ? s.to : "all";
-    const opt = (v, text) => h("option", { value: v, selected: v === to ? true : null }, text);
-    const who = h("select", { class: "inp sw", "aria-label": "Who this date is for" },
-      opt("all", "Everyone"), opt("G", "Section G"), opt("H", "Section H"),
-      SECTIONS.map((sec) => h("optgroup", { label: "Section " + sec + " groups" },
-        GROUPS.filter((g) => g.s === sec).map((g) => opt(g.id, "Group " + g.s + pad(g.g) + (g.firm ? " · " + g.firm.slice(0, 28) : ""))))));
+    const sel = new Set(validTo(s && s.to ? s.to : "all"));
+    const summary = h("b", null, "");
+    const panel = h("div", { class: "chips", hidden: true });
+    const chip = (v, text) => h("button", { type: "button", class: "chip", "data-v": v, "aria-pressed": "false", onclick: () => toggle(v) }, text);
+    panel.append(
+      chip("all", "Everyone"), chip("G", "Section G"), chip("H", "Section H"),
+      ...SECTIONS.flatMap((sec) => [h("span", { class: "lbl" }, "Section " + sec + " groups")].concat(
+        GROUPS.filter((g) => g.s === sec).map((g) => { const c = chip(g.id, gName(g.id)); if (g.firm) c.title = g.firm; return c; }))));
+    function sync() {
+      panel.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(sel.has(c.dataset.v))));
+      summary.textContent = toLabel([...sel]) || "Everyone";
+    }
+    function toggle(v) {
+      if (v === "all") { sel.clear(); sel.add("all"); }
+      else { sel.delete("all"); sel.has(v) ? sel.delete(v) : sel.add(v); if (!sel.size) sel.add("all"); }
+      sync();
+    }
+    const btn = h("button", { type: "button", class: "whobtn", "aria-expanded": "false", onclick: () => { panel.hidden = !panel.hidden; btn.setAttribute("aria-expanded", String(!panel.hidden)); } },
+      h("span", null, "For: ", summary), h("span", { "aria-hidden": "true" }, "▾"));
     const row = h("div", { class: "srow" },
       h("input", { class: "inp mono sd", type: "datetime-local", value: s && s.at ? toLocalInput(s.at) : "", "aria-label": "Date and time" }),
-      who,
-      h("button", { type: "button", class: "x", "aria-label": "Remove date", onclick: () => row.remove() }, "×"),
       h("input", { class: "inp st", maxlength: "60", placeholder: "What, e.g. Peer review closes", value: s ? s.title : "", "aria-label": "What" }),
-      h("input", { class: "inp sl", maxlength: "40", placeholder: "Where (optional)", value: s ? s.where : "", "aria-label": "Where" }));
+      h("button", { type: "button", class: "x", "aria-label": "Remove date", onclick: () => row.remove() }, "×"),
+      h("input", { class: "inp sl", maxlength: "40", placeholder: "Where (optional)", value: s ? s.where : "", "aria-label": "Where", style: "grid-column:1/3" }),
+      h("div", { class: "who" }, btn, panel));
+    row.getTo = () => validTo([...sel]);
+    sync();
     return row;
   }
   function critRow(v) {
@@ -1326,7 +1359,7 @@ textarea.inp{resize:vertical;min-height:64px}
     openDlg($("setDlg"));
   });
   $("cAddRow").addEventListener("click", () => { if ($("cRows").children.length >= 6) { $("sErr").textContent = "Up to 6 criteria."; return; } const r = critRow(""); $("cRows").append(r); r.querySelector("input").focus(); });
-  $("sAddRow").addEventListener("click", () => { const last = [...$("sRows").querySelectorAll("input[type=datetime-local]")].pop(); const base = last && last.value ? new Date(last.value).getTime() + DAY : null; const lastWho = [...$("sRows").querySelectorAll("select.sw")].pop(); const r = schedRow(base ? { at: base, title: "", where: "", to: lastWho ? lastWho.value : "all" } : null); $("sRows").append(r); r.querySelector(".st").focus(); });
+  $("sAddRow").addEventListener("click", () => { const last = [...$("sRows").querySelectorAll("input[type=datetime-local]")].pop(); const base = last && last.value ? new Date(last.value).getTime() + DAY : null; const r = schedRow(base ? { at: base, title: "", where: "", to: ["all"] } : null); $("sRows").append(r); r.querySelector(".st").focus(); });
   $("sCancel").addEventListener("click", () => closeDlg($("setDlg")));
   $("setForm").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -1336,11 +1369,11 @@ textarea.inp{resize:vertical;min-height:64px}
     if (!criteria.length) { $("sErr").textContent = "Add at least one rubric criterion."; return; }
     const schedule = [];
     for (const r of $("sRows").children) {
-      const d = r.querySelector(".sd"), w = r.querySelector(".st"), wh = r.querySelector(".sl"), who = r.querySelector(".sw");
+      const d = r.querySelector(".sd"), w = r.querySelector(".st"), wh = r.querySelector(".sl");
       if (!d.value && !w.value.trim()) continue;
       const ms = new Date(d.value).getTime();
       if (!Number.isFinite(ms)) { $("sErr").textContent = "Every date needs a time."; d.focus(); return; }
-      schedule.push({ at: ms, title: w.value.trim().slice(0, 60), where: wh.value.trim().slice(0, 40), to: validTo(who.value) });
+      schedule.push({ at: ms, title: w.value.trim().slice(0, 60), where: wh.value.trim().slice(0, 40), to: r.getTo() });
     }
     schedule.sort((a, b) => a.at - b.at);
     const doc = { name, cross: $("sCross").checked, showAll: $("sShowAll").checked, criteria, schedule, phase: cfg().phase };
