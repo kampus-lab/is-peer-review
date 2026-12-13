@@ -313,7 +313,9 @@ dialog[open]{animation:dlg .25s cubic-bezier(.3,1.4,.5,1)}
 .inp:focus{outline:3px solid var(--blue);outline-offset:0}
 textarea.inp{resize:vertical;min-height:64px}
 .rows{display:grid;gap:6px}
-.srow{display:grid;grid-template-columns:196px minmax(0,1fr) 110px 30px;gap:6px;align-items:center}
+.srow{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 30px;gap:6px;align-items:center;padding:8px;border:2px solid var(--soft);border-radius:12px}.srow .st{grid-column:1}.srow .sl{grid-column:2}
+.for{display:inline-block;font-size:11px;font-weight:700;padding:0 7px;border-radius:99px;border:1.5px solid var(--edge);background:var(--surface);color:var(--ink);margin-left:6px;vertical-align:1px;white-space:nowrap}
+.slot.now .for{background:var(--surface)}
 .crow{display:grid;grid-template-columns:minmax(0,1fr) 30px;gap:6px;align-items:center}
 .x{all:unset;width:30px;height:30px;display:grid;place-items:center;border-radius:99px;color:var(--faint);cursor:pointer;font-size:18px}
 .x:hover{background:var(--soft);color:var(--danger)}
@@ -354,7 +356,7 @@ textarea.inp{resize:vertical;min-height:64px}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
 .confetti svg{position:absolute;width:14px;height:14px}
-@media (max-width:560px){.shapes{width:360px;height:220px;right:-120px;top:-40px;opacity:.9}.ticket{min-width:0;width:100%}.srow{grid-template-columns:minmax(0,1fr) 30px}.srow .inp:nth-child(2){grid-column:1/-1}.srow .inp:nth-child(3){grid-column:1}.srow .x{grid-row:1;grid-column:2}.grid{grid-template-columns:minmax(0,1fr)}.phase-btn{padding:7px 10px 7px 8px}.phase-name{font-size:13px}.phase-n{display:none}}
+@media (max-width:560px){.shapes{width:360px;height:220px;right:-120px;top:-40px;opacity:.9}.ticket{min-width:0;width:100%}.srow{grid-template-columns:minmax(0,1fr) 30px}.srow>*{grid-column:1}.srow .x{grid-row:1;grid-column:2}.grid{grid-template-columns:minmax(0,1fr)}.phase-btn{padding:7px 10px 7px 8px}.phase-name{font-size:13px}.phase-n{display:none}}
 </style>
 
 <!-- Submit dialog -->
@@ -428,7 +430,8 @@ textarea.inp{resize:vertical;min-height:64px}
         <div><button type="button" class="btn small" id="cAddRow">Add criterion</button></div>
       </div>
       <div class="dlg-section">
-        <span class="lbl">Schedule</span>
+        <span class="lbl">Schedule and deadlines</span>
+        <span class="hint">Set each date for everyone, one section or one group. Students only see the dates that apply to them.</span>
         <div class="rows" id="sRows"></div>
         <div><button type="button" class="btn small" id="sAddRow">Add date</button></div>
       </div>
@@ -616,6 +619,19 @@ textarea.inp{resize:vertical;min-height:64px}
   if (S.role === "teacher" && !S.pw) { S.role = null; S.loginStep = "teacher"; }
   function saveWho() { try { localStorage.setItem("is-pr-who", JSON.stringify(S.role ? { role: S.role, roll: S.roll, token: S.role === "student" ? S.token : "" } : null)); } catch (e) {} }
 
+  // Who a schedule item is for: "all", a section ("G"/"H") or a group ("G3").
+  const validTo = (t) => (t === "G" || t === "H" || GROUP_BY_ID[t]) ? t : "all";
+  const toLabel = (t, st) => {
+    if (!t || t === "all") return "";
+    if (st && t === st.group) return "Your group";
+    return SECTIONS.includes(t) ? "Section " + t : "Group " + t[0] + pad(Number(t.slice(1)));
+  };
+  // The dates this viewer should see: a student sees their own section's and group's; the teacher sees all.
+  function vsched(c) {
+    const st = myStudent();
+    if (!st) return c.schedule;
+    return c.schedule.filter((x) => !x.to || x.to === "all" || x.to === st.section || x.to === st.group);
+  }
   function cfg() {
     const c = S.config;
     if (!c) return DEFAULT_CFG;
@@ -625,7 +641,7 @@ textarea.inp{resize:vertical;min-height:64px}
       phase: PHASES.some((p) => p.id === c.phase) ? c.phase : DEFAULT_CFG.phase,
       cross: !!c.cross, showAll: !!c.showAll,
       criteria: crit.length ? crit : DEFAULT_CRITERIA,
-      schedule: (Array.isArray(c.schedule) ? c.schedule : []).filter((s) => s && Number.isFinite(s.at)).map((s) => ({ at: s.at, title: str(s.title, 60), where: str(s.where, 40) })).sort((a, b) => a.at - b.at),
+      schedule: (Array.isArray(c.schedule) ? c.schedule : []).filter((s) => s && Number.isFinite(s.at)).map((s) => ({ at: s.at, title: str(s.title, 60), where: str(s.where, 40), to: validTo(s.to) })).sort((a, b) => a.at - b.at),
     };
   }
 
@@ -723,7 +739,7 @@ textarea.inp{resize:vertical;min-height:64px}
     const words = c.name.split(" "), h1 = $("evName");
     if (words.length > 1) h1.replaceChildren(words.slice(0, -1).join(" ") + " ", h("span", { class: "u" }, words[words.length - 1]));
     else h1.replaceChildren(h("span", { class: "u" }, c.name));
-    const s = c.schedule;
+    const s = vsched(c);
     if (s.length) { const a = s[0].at, b = s[s.length - 1].at; $("dates").textContent = dayKey(a) === dayKey(b) ? fmtDay(a) : fmtDay(a) + " – " + fmtDay(b); }
     else $("dates").textContent = "Information Systems";
     const ol = $("phases");
@@ -741,10 +757,11 @@ textarea.inp{resize:vertical;min-height:64px}
   }
   function tickNext() {
     const c = cfg(), now = Date.now();
-    const next = c.schedule.find((s) => s.at > now);
-    if (!c.schedule.length) { $("nextLabel").textContent = "Now"; $("nextTime").textContent = PHASES.find((p) => p.id === c.phase).name; return; }
+    const sc = vsched(c), next = sc.find((s) => s.at > now);
+    if (!sc.length) { $("nextLabel").textContent = "Now"; $("nextTime").textContent = PHASES.find((p) => p.id === c.phase).name; return; }
     if (!next) { $("nextLabel").textContent = "All done"; $("nextTime").textContent = "That's a wrap"; return; }
-    $("nextLabel").replaceChildren("Next: ", h("b", null, next.title), " at " + fmtTime(next.at));
+    const nf = toLabel(next.to, myStudent());
+    $("nextLabel").replaceChildren("Next: ", h("b", null, next.title), (nf && adm() ? " (" + nf + ")" : "") + " · " + fmtDay(next.at) + ", " + fmtTime(next.at));
     let d = Math.max(0, Math.floor((next.at - now) / 1000));
     const days = Math.floor(d / 86400); d -= days * 86400;
     const hh = Math.floor(d / 3600), mm = Math.floor((d % 3600) / 60), ss = d % 60;
@@ -764,7 +781,7 @@ textarea.inp{resize:vertical;min-height:64px}
   }
   let lastNowIdx = -2;
   function renderSchedule(c) {
-    const box = $("schedule"), now = Date.now(), s = c.schedule;
+    const box = $("schedule"), now = Date.now(), s = vsched(c), st = myStudent();
     if (!s.length) box.replaceChildren(h("p", { class: "empty-note", style: "margin-bottom:12px" }, adm() ? "Add deadlines in Settings." : "No dates yet."));
     else {
       const cur = nowIndex(s, now); lastNowIdx = cur;
@@ -776,7 +793,7 @@ textarea.inp{resize:vertical;min-height:64px}
           const isNow = it.i === cur, past = !isNow && (s[it.i + 1] ? s[it.i + 1].at <= now : it.at < now - 3600000);
           return h("div", { class: "slot" + (isNow ? " now" : past ? " past" : "") },
             h("span", { class: "t" }, fmtTime(it.at).replace(/\s?(AM|PM)$/i, (m) => m.trim().toLowerCase())),
-            h("span", { class: "what" }, h("b", null, it.title || "Untitled"), isNow ? h("span", { class: "now-tag" }, "NOW") : null, it.where ? h("span", { class: "where" }, it.where) : null));
+            h("span", { class: "what" }, h("b", null, it.title || "Untitled"), toLabel(it.to, st) ? h("span", { class: "for" }, toLabel(it.to, st)) : null, isNow ? h("span", { class: "now-tag" }, "NOW") : null, it.where ? h("span", { class: "where" }, it.where) : null));
         }))));
     }
     $("rubric").replaceChildren(h("b", null, "Rubric"), h("ol", null, c.criteria.map((x) => h("li", null, x))),
@@ -1279,11 +1296,18 @@ textarea.inp{resize:vertical;min-height:64px}
 
   /* ---------- Settings ---------- */
   function schedRow(s) {
+    const to = s && s.to ? s.to : "all";
+    const opt = (v, text) => h("option", { value: v, selected: v === to ? true : null }, text);
+    const who = h("select", { class: "inp sw", "aria-label": "Who this date is for" },
+      opt("all", "Everyone"), opt("G", "Section G"), opt("H", "Section H"),
+      SECTIONS.map((sec) => h("optgroup", { label: "Section " + sec + " groups" },
+        GROUPS.filter((g) => g.s === sec).map((g) => opt(g.id, "Group " + g.s + pad(g.g) + (g.firm ? " · " + g.firm.slice(0, 28) : ""))))));
     const row = h("div", { class: "srow" },
-      h("input", { class: "inp mono", type: "datetime-local", value: s && s.at ? toLocalInput(s.at) : "", "aria-label": "Date and time" }),
-      h("input", { class: "inp", maxlength: "60", placeholder: "What", value: s ? s.title : "", "aria-label": "What" }),
-      h("input", { class: "inp", maxlength: "40", placeholder: "Where", value: s ? s.where : "", "aria-label": "Where" }),
-      h("button", { type: "button", class: "x", "aria-label": "Remove date", onclick: () => row.remove() }, "×"));
+      h("input", { class: "inp mono sd", type: "datetime-local", value: s && s.at ? toLocalInput(s.at) : "", "aria-label": "Date and time" }),
+      who,
+      h("button", { type: "button", class: "x", "aria-label": "Remove date", onclick: () => row.remove() }, "×"),
+      h("input", { class: "inp st", maxlength: "60", placeholder: "What, e.g. Peer review closes", value: s ? s.title : "", "aria-label": "What" }),
+      h("input", { class: "inp sl", maxlength: "40", placeholder: "Where (optional)", value: s ? s.where : "", "aria-label": "Where" }));
     return row;
   }
   function critRow(v) {
@@ -1302,7 +1326,7 @@ textarea.inp{resize:vertical;min-height:64px}
     openDlg($("setDlg"));
   });
   $("cAddRow").addEventListener("click", () => { if ($("cRows").children.length >= 6) { $("sErr").textContent = "Up to 6 criteria."; return; } const r = critRow(""); $("cRows").append(r); r.querySelector("input").focus(); });
-  $("sAddRow").addEventListener("click", () => { const last = [...$("sRows").querySelectorAll("input[type=datetime-local]")].pop(); const base = last && last.value ? new Date(last.value).getTime() + DAY : null; const r = schedRow(base ? { at: base, title: "", where: "" } : null); $("sRows").append(r); r.querySelectorAll("input")[1].focus(); });
+  $("sAddRow").addEventListener("click", () => { const last = [...$("sRows").querySelectorAll("input[type=datetime-local]")].pop(); const base = last && last.value ? new Date(last.value).getTime() + DAY : null; const lastWho = [...$("sRows").querySelectorAll("select.sw")].pop(); const r = schedRow(base ? { at: base, title: "", where: "", to: lastWho ? lastWho.value : "all" } : null); $("sRows").append(r); r.querySelector(".st").focus(); });
   $("sCancel").addEventListener("click", () => closeDlg($("setDlg")));
   $("setForm").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -1312,11 +1336,11 @@ textarea.inp{resize:vertical;min-height:64px}
     if (!criteria.length) { $("sErr").textContent = "Add at least one rubric criterion."; return; }
     const schedule = [];
     for (const r of $("sRows").children) {
-      const [d, w, wh] = r.querySelectorAll("input");
+      const d = r.querySelector(".sd"), w = r.querySelector(".st"), wh = r.querySelector(".sl"), who = r.querySelector(".sw");
       if (!d.value && !w.value.trim()) continue;
       const ms = new Date(d.value).getTime();
       if (!Number.isFinite(ms)) { $("sErr").textContent = "Every date needs a time."; d.focus(); return; }
-      schedule.push({ at: ms, title: w.value.trim().slice(0, 60), where: wh.value.trim().slice(0, 40) });
+      schedule.push({ at: ms, title: w.value.trim().slice(0, 60), where: wh.value.trim().slice(0, 40), to: validTo(who.value) });
     }
     schedule.sort((a, b) => a.at - b.at);
     const doc = { name, cross: $("sCross").checked, showAll: $("sShowAll").checked, criteria, schedule, phase: cfg().phase };
@@ -1330,7 +1354,7 @@ textarea.inp{resize:vertical;min-height:64px}
   setInterval(() => {
     tickNext();
     const c = cfg();
-    if (nowIndex(c.schedule, Date.now()) !== lastNowIdx) renderSchedule(c);
+    if (nowIndex(vsched(c), Date.now()) !== lastNowIdx) renderSchedule(c);
   }, 1000);
 
   /* ---------- Boot ---------- */
